@@ -70,8 +70,8 @@ object WardrobeFeature {
 
         event.cancel()
 
-        WardrobeScreen.screen = event.screen
         WardrobeScreen.currentPage = currentPage
+        WardrobeScreen.screen = event.screen
 
         val (mouseX, mouseY) = McClient.mouse
         WardrobeScreen.init(event.screen.width, event.screen.height)

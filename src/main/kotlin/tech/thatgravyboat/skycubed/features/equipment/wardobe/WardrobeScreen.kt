@@ -21,6 +21,7 @@ import net.minecraft.client.gui.layouts.FrameLayout
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.resources.Identifier
+import net.minecraft.world.inventory.AbstractContainerMenu
 import net.minecraft.world.item.ItemStack
 import tech.thatgravyboat.skyblockapi.api.profile.items.loadout.ArmorWardrobeAPI
 import tech.thatgravyboat.skyblockapi.api.profile.items.loadout.WardrobeSlot
@@ -79,12 +80,16 @@ object WardrobeScreen : Screen(CommonText.EMPTY) {
             if (field != value) {
                 field = value
                 if (value == null) {
+                    pendingSlot = null
                     removed()
+                } else {
+                    pendingSlot?.let { (value as? AbstractContainerScreen<*>)?.menu?.selectSlot(it) }
                 }
             }
         }
 
     var currentPage = 0
+    private var pendingSlot: Int? = null
 
     override fun init() {
         val uiHeight = (this.height * 0.9).toInt()
@@ -170,16 +175,19 @@ object WardrobeScreen : Screen(CommonText.EMPTY) {
         )
         it.withSize(displayWidth, displayHeight)
         it.withCallback {
-            (screen as? AbstractContainerScreen<*>)?.menu?.let { menu ->
-                if (pageNumber > currentPage) {
-                    menu.click(menu.slots[NEXT_PAGE_SLOT])
-                } else if (pageNumber < currentPage) {
-                    menu.click(menu.slots[PREV_PAGE_SLOT])
-                } else if (!slots.all { it.isEmpty }) {
-                    val index = (id - 1) % 9
-                    menu.click(menu.slots[index + 36])
-                }
+            if (!slots.all { it.isEmpty }) {
+                (screen as? AbstractContainerScreen<*>)?.menu?.selectSlot(id)
             }
+        }
+    }
+
+    private fun AbstractContainerMenu.selectSlot(id: Int) {
+        val page = (id - 1) / 9 + 1
+        pendingSlot = id.takeIf { page != currentPage }
+        when {
+            page > currentPage -> click(slots[NEXT_PAGE_SLOT])
+            page < currentPage -> click(slots[PREV_PAGE_SLOT])
+            else -> click(slots[(id - 1) % 9 + 36])
         }
     }
 
