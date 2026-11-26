@@ -20,11 +20,15 @@ import net.minecraft.client.gui.components.WidgetSprites
 import net.minecraft.client.gui.layouts.FrameLayout
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
+import net.minecraft.client.gui.screens.inventory.ContainerScreen
+import net.minecraft.client.gui.screens.inventory.MenuAccess
 import net.minecraft.resources.Identifier
 import net.minecraft.world.inventory.AbstractContainerMenu
+import net.minecraft.world.inventory.ChestMenu
 import net.minecraft.world.item.ItemStack
 import tech.thatgravyboat.skyblockapi.api.profile.items.loadout.ArmorWardrobeAPI
 import tech.thatgravyboat.skyblockapi.api.profile.items.loadout.WardrobeSlot
+import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.helpers.McPlayer
 import tech.thatgravyboat.skyblockapi.platform.applyBackgroundBlur
 import tech.thatgravyboat.skyblockapi.utils.text.CommonText
@@ -83,7 +87,7 @@ object WardrobeScreen : Screen(CommonText.EMPTY) {
                     pendingSlot = null
                     removed()
                 } else {
-                    pendingSlot?.let { (value as? AbstractContainerScreen<*>)?.menu?.selectSlot(it) }
+                    pendingSlot?.let { (value as? MenuAccess<*>)?.menu?.selectSlot(it) }
                 }
             }
         }
@@ -98,7 +102,7 @@ object WardrobeScreen : Screen(CommonText.EMPTY) {
         val displayWidth = (uiWidth / 9.0).toInt()
 
         val footer = LayoutFactory.horizontal(BUTTON_SPACING) {
-            val menu = (screen as? AbstractContainerScreen<*>)?.menu
+            val menu = (screen as? MenuAccess<*>)?.menu
 
             createButton(UIConstants.DARK_BUTTON, "Back") {
                 menu?.let { it.click(it.slots[GO_BACK_SLOT]) }
@@ -111,6 +115,12 @@ object WardrobeScreen : Screen(CommonText.EMPTY) {
             createButton(UIConstants.PRIMARY_BUTTON, "Edit") {
                 WardrobeFeature.isEditing = true
                 this@WardrobeScreen.removed()
+                val current = screen
+                val chest = (current as? MenuAccess<*>)?.menu as? ChestMenu
+                val player = McPlayer.self
+                if (current !is AbstractContainerScreen<*> && chest != null && player != null) {
+                    McClient.setScreen(ContainerScreen(chest, player.inventory, current.title))
+                }
             }
         }
 
@@ -176,7 +186,7 @@ object WardrobeScreen : Screen(CommonText.EMPTY) {
         it.withSize(displayWidth, displayHeight)
         it.withCallback {
             if (!slots.all { it.isEmpty }) {
-                (screen as? AbstractContainerScreen<*>)?.menu?.selectSlot(id)
+                (screen as? MenuAccess<*>)?.menu?.selectSlot(id)
             }
         }
     }
@@ -192,7 +202,7 @@ object WardrobeScreen : Screen(CommonText.EMPTY) {
     }
 
     fun clickWardrobeSlot(slotIndex: Int) {
-        (screen as? AbstractContainerScreen<*>)?.menu?.let { menu ->
+        (screen as? MenuAccess<*>)?.menu?.let { menu ->
             menu.click(menu.slots[slotIndex])
         }
     }
