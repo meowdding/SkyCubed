@@ -87,13 +87,16 @@ object WardrobeScreen : Screen(CommonText.EMPTY) {
                     pendingSlot = null
                     removed()
                 } else {
-                    pendingSlot?.let { (value as? MenuAccess<*>)?.menu?.selectSlot(it) }
+                    val slot = pendingSlot.takeIf { System.currentTimeMillis() - pendingSince < 1000 }
+                    pendingSlot = null
+                    slot?.let { (value as? MenuAccess<*>)?.menu?.selectSlot(it) }
                 }
             }
         }
 
     var currentPage = 0
     private var pendingSlot: Int? = null
+    private var pendingSince = 0L
 
     override fun init() {
         val uiHeight = (this.height * 0.9).toInt()
@@ -185,23 +188,23 @@ object WardrobeScreen : Screen(CommonText.EMPTY) {
         )
         it.withSize(displayWidth, displayHeight)
         it.withCallback {
-            if (!slots.all { it.isEmpty }) {
-                (screen as? MenuAccess<*>)?.menu?.selectSlot(id)
-            }
+            (screen as? MenuAccess<*>)?.menu?.selectSlot(id, slots.any { !it.isEmpty })
         }
     }
 
-    private fun AbstractContainerMenu.selectSlot(id: Int) {
+    private fun AbstractContainerMenu.selectSlot(id: Int, equip: Boolean = true) {
         val page = (id - 1) / 9 + 1
-        pendingSlot = id.takeIf { page != currentPage }
+        pendingSlot = id.takeIf { equip && page != currentPage }
+        pendingSince = System.currentTimeMillis()
         when {
             page > currentPage -> click(slots[NEXT_PAGE_SLOT])
             page < currentPage -> click(slots[PREV_PAGE_SLOT])
-            else -> click(slots[(id - 1) % 9 + 36])
+            equip -> click(slots[(id - 1) % 9 + 36])
         }
     }
 
     fun clickWardrobeSlot(slotIndex: Int) {
+        pendingSlot = null
         (screen as? MenuAccess<*>)?.menu?.let { menu ->
             menu.click(menu.slots[slotIndex])
         }
@@ -255,7 +258,10 @@ object WardrobeScreen : Screen(CommonText.EMPTY) {
                 .withColor(MinecraftColors.WHITE)
                 .withCenterAlignment(),
         )
-        .withCallback(callback)
+        .withCallback {
+            pendingSlot = null
+            callback()
+        }
         .let(::widget)
 
     enum class WardrobeTooltipType : Translatable {
