@@ -85,7 +85,7 @@ class TextOverlay(
                 OverlayPositions.air,
                 { TextOverlaysConfig.airEnabled && (TextOverlaysConfig.showAirWhenFull || McPlayer.air < McPlayer.maxAir) },
                 {
-                    Text.of("○ ${McPlayer.air}/${McPlayer.maxAir}", TextColor.WHITE)
+                    Text.of("○ ${McPlayer.air.coerceAtLeast(0)}/${McPlayer.maxAir}", TextColor.WHITE)
                 },
             ),
         )
