@@ -34,6 +34,9 @@ import tech.thatgravyboat.skycubed.utils.OverlayBackgroundConfig
 import tech.thatgravyboat.skycubed.utils.RegisterOverlay
 import tech.thatgravyboat.skycubed.utils.SkyCubedOverlay
 import tech.thatgravyboat.skycubed.utils.invalidateCache
+import kotlin.collections.filter
+import kotlin.collections.isNotEmpty
+import kotlin.collections.toList
 import kotlin.math.atan2
 import kotlin.math.sqrt
 import kotlin.time.Duration
@@ -170,7 +173,7 @@ object PowerOrbOverlay : SkyCubedOverlay {
         OVERFLUX_POWER_ORB("(?i)^Overflux", 18),
         PLASMAFLUX_POWER_ORB("(?i)^Plasmaflux", 20),
 
-        LANTERN("(?i)^Dwarven Lantern", 30),
+        LANTERN("(?i)^(?:Dwarven|Golemheart) Lantern", 30),
         MITHRIL_LANTERN("(?i)^Mithril Lantern", 30),
         TITANIUM_LANTERN("(?i)^Titanium Lantern", 30),
         GLACITE_LANTERN("(?i)^Glacite Lantern", { if (SkyBlockIsland.MINESHAFT.inIsland()) 200 else 30 }),
