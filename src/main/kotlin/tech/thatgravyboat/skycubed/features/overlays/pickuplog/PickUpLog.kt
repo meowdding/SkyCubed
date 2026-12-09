@@ -20,7 +20,6 @@ import tech.thatgravyboat.skyblockapi.api.events.time.TickEvent
 import tech.thatgravyboat.skyblockapi.api.repo.apis.SkyBlockItemsRepo
 import tech.thatgravyboat.skyblockapi.helpers.McPlayer
 import tech.thatgravyboat.skyblockapi.helpers.McScreen
-import tech.thatgravyboat.skyblockapi.utils.extentions.getArmor
 import tech.thatgravyboat.skyblockapi.utils.text.Text
 import tech.thatgravyboat.skyblockapi.utils.text.TextColor
 import tech.thatgravyboat.skyblockapi.utils.text.TextProperties.stripped
@@ -85,7 +84,7 @@ object PickUpLog : BackgroundLessSkyCubedOverlay {
         }
         if (McScreen.self != null && McScreen.self !is ChatScreen) return
 
-        val flattenedInventory = listOfNotNull(McPlayer.inventory, McPlayer.self?.getArmor(), listOfNotNull(McPlayer.self?.offhandItem))
+        val flattenedInventory = listOfNotNull(McPlayer.inventory, listOfNotNull(McPlayer.self?.offhandItem))
             .flatten()
             .filterIndexed { index, _ -> index != 8 }
             .filter { !it.isEmpty }
