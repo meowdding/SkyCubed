@@ -1,6 +1,7 @@
 package tech.thatgravyboat.skycubed.features.equipment
 
 import me.owdding.ktmodules.Module
+import me.owdding.lib.compat.IconographicCompat
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.inventory.InventoryScreen
 import net.minecraft.resources.Identifier
@@ -55,7 +56,7 @@ object EquipmentManager {
             graphics.drawSprite(slotTexture, leftPos, y, 18, 18)
             val stack = EquipmentAPI.islandEquipment[slot] ?: ItemStack.EMPTY
             if (mouseX in leftPos + 1..leftPos + 16 && mouseY in y + 1..y + 16) {
-                 graphics.fill(leftPos + 1, y + 1, leftPos + 17, y + 17, -2130706433)
+                graphics.fill(leftPos + 1, y + 1, leftPos + 17, y + 17, -2130706433)
             }
             if (stack.isEmpty) {
                 graphics.drawSprite(getEmptySlotTexture(slot), leftPos + 1, y + 1, 16, 16)
@@ -77,8 +78,10 @@ object EquipmentManager {
             val slotY = y + index * 18
             if (mouseX.toInt() in x + 1..x + 16 && mouseY.toInt() in slotY + 1..slotY + 16) {
                 val stack = EquipmentAPI.islandEquipment[slot]?.takeIf { !it.isEmpty } ?: return
-                val tooltip = stack.getTooltipLines()
-                event.graphics.showTooltip(Text.multiline(tooltip), mouseX.toInt(), mouseY.toInt())
+                IconographicCompat.withItem(stack) {
+                    val tooltip = stack.getTooltipLines()
+                    event.graphics.showTooltip(Text.multiline(tooltip), mouseX.toInt(), mouseY.toInt())
+                }
             }
         }
     }
