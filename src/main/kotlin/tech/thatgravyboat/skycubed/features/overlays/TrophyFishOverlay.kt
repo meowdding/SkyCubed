@@ -109,6 +109,7 @@ object TrophyFishOverlay : SkyCubedOverlay {
             }
         }.entries.sortedBy { it.key.ordinal }.filter { it.key != TrophyTier.NONE }
 
+        if (config.hideUnlocked && caught[3].value > 0) return@horizontal
         display(Displays.item(this@createDisplay.diamond))
         caught.forEach { (t, a) ->
             val unlocked = a > 0
