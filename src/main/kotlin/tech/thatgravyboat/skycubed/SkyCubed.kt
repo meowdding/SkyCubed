@@ -1,13 +1,10 @@
 package tech.thatgravyboat.skycubed
 
-import com.google.gson.JsonElement
-import com.mojang.serialization.Codec
-import kotlinx.coroutines.runBlocking
 import me.owdding.ktmodules.Module
+import me.owdding.lib.compat.meowdding.MeowddingConfigTranslationChecker
 import me.owdding.lib.events.overlay.FinishOverlayEditingEvent
 import me.owdding.lib.overlays.Overlays
 import me.owdding.lib.utils.MeowddingUpdateChecker
-import me.owdding.skycubed.generated.SkyCubedCodecs
 import me.owdding.skycubed.generated.SkyCubedModules
 import me.owdding.skycubed.generated.SkyCubedRegisteredOverlays
 import net.fabricmc.api.ModInitializer
@@ -21,9 +18,6 @@ import org.slf4j.LoggerFactory
 import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.helpers.McClient
-import tech.thatgravyboat.skyblockapi.utils.json.Json
-import tech.thatgravyboat.skyblockapi.utils.json.Json.readJson
-import tech.thatgravyboat.skyblockapi.utils.json.Json.toDataOrThrow
 import tech.thatgravyboat.skyblockapi.utils.text.Text
 import tech.thatgravyboat.skyblockapi.utils.text.Text.send
 import tech.thatgravyboat.skyblockapi.utils.text.TextBuilder.append
@@ -33,9 +27,6 @@ import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.hover
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.url
 import tech.thatgravyboat.skycubed.config.ConfigManager
 import tech.thatgravyboat.skycubed.features.overlays.TextOverlay
-import java.nio.file.Files
-import kotlin.reflect.jvm.javaType
-import kotlin.reflect.typeOf
 
 @Module
 object SkyCubed : ModInitializer, Logger by LoggerFactory.getLogger("SkyCubed") {
@@ -58,6 +49,8 @@ object SkyCubed : ModInitializer, Logger by LoggerFactory.getLogger("SkyCubed") 
 
         SkyCubedRegisteredOverlays.collected.forEach { Overlays.register(it) }
         TextOverlay.overlays.forEach { Overlays.register(it) }
+
+        MeowddingConfigTranslationChecker.addModToWarn(MOD_ID)
     }
 
     fun updateMessage(link: String, current: String, new: String) {
