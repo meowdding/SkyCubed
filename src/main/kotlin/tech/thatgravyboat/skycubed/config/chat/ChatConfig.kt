@@ -4,19 +4,19 @@ import com.teamresourceful.resourcefulconfig.api.types.options.TranslatableValue
 import com.teamresourceful.resourcefulconfigkt.api.CategoryKt
 
 object ChatConfig : CategoryKt("chat") {
-
     override val name: TranslatableValue = Translated("skycubed.config.chat")
+    override val baseTranslation: String = name.translation
 
     var modifyHypixelCommands by boolean(true) {
-        this.translation = "skycubed.config.chat.modify_commands"
+        translation = "modify_commands"
     }
 
     var chatColors by boolean(true) {
-        this.translation = "skycubed.config.chat.chat_colors"
+        translation = "chat_colors"
     }
 
     var compactChat by boolean(true) {
-        this.translation = "skycubed.config.chat.compact_chat"
+        translation = "compact_chat"
     }
 
     val messagesToClean by transform(
@@ -30,7 +30,7 @@ object ChatConfig : CategoryKt("chat") {
             "^Couldn't warp you! Try again later.",
             "^ *A FIRE SALE.*to grab yours!$",
         ) {
-            this.translation = "skycubed.config.chat.messages_to_clean"
+            translation = "messages_to_clean"
         },
         { it.map { it.pattern }.toTypedArray() },
         { it.filter(String::isNotEmpty).mapNotNull { runCatching { Regex(it) }.getOrNull() } },

@@ -2,100 +2,96 @@ package tech.thatgravyboat.skycubed.config.notifications
 
 import com.teamresourceful.resourcefulconfig.api.types.options.TranslatableValue
 import com.teamresourceful.resourcefulconfigkt.api.CategoryKt
+import me.owdding.lib.utils.config.translation
 
 object NotificationsConfig : CategoryKt("notifications") {
-
     override val name: TranslatableValue = Translated("skycubed.config.notifications")
-    var vanillaToasts by boolean(false) {
-        this.translation = "skycubed.config.notifications.vanilla_toasts"
-    }
+    override val baseTranslation: String = name.translation
 
+    var vanillaToasts by boolean(false) {
+        translation = "vanilla_toasts"
+    }
 
     init {
         separator {
-            this.title = "Hypixel"
-            this.description = "Notifications for Hypixel events."
+            translation = "hypixel_separator"
         }
     }
 
     val friendJoinLeave = obj("friendJoinLeave", NotificationObject(hideMessage = true, showAsToast = true)) {
-        this.translation = "skycubed.config.notifications.friend_join_leave"
+        translation = "${baseTranslation}.friend_join_leave"
     }
 
     val guildJoinLeave = obj("guildJoinLeave", NotificationObject(hideMessage = true, showAsToast = true)) {
-        this.translation = "skycubed.config.notifications.guild_join_leave"
+        translation = "${baseTranslation}.guild_join_leave"
     }
 
     init {
         separator {
-            this.title = "Hoppity's Hunt"
-            this.description = "Notifications for Hoppity's Hunt."
+            translation = "hoppity_separator"
         }
     }
 
     val hoppityYouFound = obj("hoppityYouFound", NotificationObject(hideMessage = true, showAsToast = true)) {
-        this.translation = "skycubed.config.notifications.hoppity.you_found"
+        translation = "${baseTranslation}.hoppity.you_found"
     }
 
     val hoppityEggAppeared = obj("hoppityEggAppeared", NotificationObject(hideMessage = true, showAsToast = true)) {
-        this.translation = "skycubed.config.notifications.hoppity.egg_appeared"
+        translation = "${baseTranslation}.hoppity.egg_appeared"
     }
 
     init {
         separator {
-            this.title = "Mining"
-            this.description = "Notifications for mining."
+            translation = "mining_separator"
         }
     }
 
     val skymall = obj("skymall", NotificationObject(hideMessage = true, showAsToast = true, toastDuration = 10000)) {
-        this.translation = "skycubed.config.notifications.skymall"
+        translation = "${baseTranslation}.skymall"
     }
 
     val monolith = obj("monolith", NotificationObject(hideMessage = true, showAsToast = true)) {
-        this.translation = "skycubed.config.notifications.monolith"
+        translation = "${baseTranslation}.monolith"
     }
 
     init {
         separator {
-            this.title = "The Rift"
-            this.description = "Notifications for The Rift."
+            translation = "rift_separator"
         }
     }
 
     val riftOrb = obj("riftOrb", NotificationObject(hideMessage = true, showAsToast = true)) {
-        this.translation = "skycubed.config.notifications.rift_orb"
+        translation = "${baseTranslation}.rift_orb"
     }
 
     init {
         separator {
-            this.title = "Miscellaneous"
-            this.description = "Miscellaneous notifications."
+            translation = "misc_separator"
         }
     }
 
     val blocksInTheWay = obj("blocksInTheWay", NotificationObject(hideMessage = true)) {
-        this.translation = "skycubed.config.notifications.blocks_in_the_way"
+        translation = "${baseTranslation}.blocks_in_the_way"
     }
 
     val warping = obj("warping", NotificationObject(hideMessage = true)) {
-        this.translation = "skycubed.config.notifications.warping"
+        translation = "${baseTranslation}.warping"
     }
 
     val combo = obj("combo", NotificationObject(hideMessage = true, showAsToast = true, toastDuration = 1500)) {
-        this.translation = "skycubed.config.notifications.combo"
+        translation = "${baseTranslation}.combo"
     }
 
     val fishing = obj("fishing", NotificationObject(hideMessage = true, showAsToast = true)) {
-        this.translation = "skycubed.config.notifications.fishing"
+        translation = "${baseTranslation}.fishing"
     }
 
     val gifts = obj("gifts", NotificationObject(hideMessage = true, showAsToast = true)) {
-        this.translation = "skycubed.config.notifications.gifts"
+        translation = "${baseTranslation}.gifts"
     }
 
     var enableNotificationsWidget by boolean(true) {
-        this.translation = "skycubed.config.notifications.enable_notifications_widget"
+        translation = "enable_notifications_widget"
     }
 
 }

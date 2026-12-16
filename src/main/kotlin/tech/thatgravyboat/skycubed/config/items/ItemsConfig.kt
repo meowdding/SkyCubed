@@ -4,14 +4,14 @@ import com.teamresourceful.resourcefulconfig.api.types.options.TranslatableValue
 import com.teamresourceful.resourcefulconfigkt.api.CategoryKt
 
 object ItemsConfig : CategoryKt("items") {
-
     override val name: TranslatableValue = Translated("skycubed.config.items")
+    override val baseTranslation: String = name.translation
 
     var itembars by boolean(true) {
-        this.translation = "skycubed.config.items.itembars"
+        translation = "itembars"
     }
 
     var cooldowns by boolean(true) {
-        this.translation = "skycubed.config.items.cooldowns"
+        translation = "cooldowns"
     }
 }
