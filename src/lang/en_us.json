@@ -18,7 +18,18 @@
                 "modrinth": "Modrinth",
                 "github": "GitHub"
             },
+            "button": {
+                "open": "Open"
+            },
             "general": {
+                "general_separator": {
+                    "@value": "General",
+                    "desc": "General options for the mod that dont fit into a specific category."
+                },
+                "quick_access_separator": {
+                    "@value": "Quick Access",
+                    "desc": "SkyCubed makes use of multiple screens for different things so they will be in this section."
+                },
                 "keybinds": {
                     "@value": "Keybinds",
                     "desc": "SkyCubed uses the vanilla keybinds.",
@@ -377,6 +388,10 @@
                     "hide_chat_message": {
                         "@value": "Hide Chat Messages",
                         "desc": "If enabled the chat messages will be hidden when an NPC message is displayed."
+                    },
+                    "hide_select_an_option_message": {
+                        "@value": "Hide Select an Option Message",
+                        "desc": "If enabled chat messages like \"<yellow>Select an option: </yellow><green>[meow!]</green>\" will be hidden."
                     }
                 },
                 "bossbar": {
@@ -544,6 +559,10 @@
             },
             "notifications": {
                 "@value": "Notifications",
+                "hypixel_separator": {
+                    "@value": "Hypixel",
+                    "desc": "Notifications for Hypixel events."
+                },
                 "hide_chat_message": {
                     "@value": "Hide Chat Messages",
                     "desc": "If enabled the chat messages will be hidden when a notification is displayed."
@@ -574,6 +593,10 @@
                         "<dark_green>Guild > <gray>Your Guild Member <red>left<gray>."
                     ]
                 },
+                "hoppity_separator": {
+                    "@value": "Hoppity's Hunt",
+                    "desc": "Notifications for Hoppity's Hunt."
+                },
                 "hoppity": {
                     "you_found": {
                         "@value": "Hoppity You Found",
@@ -590,6 +613,10 @@
                         ]
                     }
                 },
+                "mining_separator": {
+                    "@value": "Mining",
+                    "desc": "Notifications for mining."
+                },
                 "skymall": {
                     "@value": "SkyMall",
                     "desc": "Checks the following messages:\n"
@@ -601,9 +628,17 @@
                         "§5§lMONOLITH! §r§aYou found a mysterious §5Dark Monolith §aand were rewarded §650,000 Coins§a!"
                     ]
                 },
+                "rift_separator": {
+                    "@value": "The Rift",
+                    "desc": "Notifications for The Rift."
+                },
                 "rift_orb": {
                     "@value": "Rift Orb",
                     "desc": "Checks the following messages:\n"
+                },
+                "misc_separator": {
+                    "@value": "Miscellaneous",
+                    "desc": "Miscellaneous notifications."
                 },
                 "blocks_in_the_way": {
                     "@value": "Blocks In The Way",

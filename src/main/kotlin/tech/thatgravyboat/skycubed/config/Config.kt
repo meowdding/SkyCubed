@@ -24,8 +24,8 @@ import tech.thatgravyboat.skycubed.features.screens.SackHudEditScreen
 import java.util.function.UnaryOperator
 
 object Config : ConfigKt("skycubed/config") {
-
     override val name: TranslatableValue = Literal("SkyCubed (v${SkyCubed.mod.metadata.version.friendlyString})")
+    override val baseTranslation: String = "skycubed.config.general" 
     override val description: TranslatableValue = Literal("SkyBlock UI overhaul mod.")
     override val links: Array<ResourcefulConfigLink> = arrayOf(
         ResourcefulConfigLink.create(
@@ -51,19 +51,19 @@ object Config : ConfigKt("skycubed/config") {
 
     init {
         separator {
-            this.title = "General"
-            this.description = "General options for the mod that dont fit into a specific category."
+            title = "general_separator"
+            description = "general_separator.desc"
         }
     }
 
     val hiddenActionBarWidgets by select<ActionBarWidget> {
-        this.translation = "skycubed.config.general.hidden_action_bar_widgets"
+        translation = "hidden_action_bar_widgets"
     }
 
     val hiddenHudElements by transform(
         select<HudElement> {
-            this.translation = "skycubed.config.general.hidden_hud_elements"
-            this.searchTerms = listOf("health", "armor", "food", "hunger", "effects")
+            translation = "hidden_hud_elements"
+            searchTerms = listOf("health", "armor", "food", "hunger", "effects")
         },
         { it.toTypedArray() },
         { it.toSet() },
@@ -71,39 +71,39 @@ object Config : ConfigKt("skycubed/config") {
 
     init {
         separator {
-            this.title = "Quick Access"
-            this.description = "SkyCubed makes use of multiple screens for different things so they will be in this section."
+            title = "quick_access_separator"
+            description = "quick_access_separator.desc"
         }
 
         button {
-            this.title = "skycubed.config.general.keybinds"
-            this.text = "Open"
-            this.onClick {
+            title = "keybinds"
+            text = "skycubed.config.button.open"
+            onClick {
                 McClient.setScreen(KeyBindsScreen(McScreen.self, McClient.options))
             }
         }
 
         button {
-            this.title = "skycubed.config.general.overlays"
-            this.text = "Open"
-            this.onClick {
+            title = "overlays"
+            text = "skycubed.config.button.open"
+            onClick {
                 McClient.setScreen(EditOverlaysScreen(SkyCubed.MOD_ID, McScreen.self))
             }
         }
 
 
         button {
-            this.title = "skycubed.config.general.notifications"
-            this.text = "Open"
-            this.onClick {
+            title = "notifications"
+            text = "skycubed.config.button.open"
+            onClick {
                 McClient.setScreen(NotificationsScreen())
             }
         }
 
         button {
-            this.title = "skycubed.config.general.sack_hud"
-            this.text = "Open"
-            this.onClick {
+            title = "sack_hud"
+            text = "skycubed.config.button.open"
+            onClick {
                 McClient.setScreen(SackHudEditScreen())
             }
         }

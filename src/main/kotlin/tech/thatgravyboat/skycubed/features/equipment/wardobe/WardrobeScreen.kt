@@ -8,12 +8,7 @@ import earth.terrarium.olympus.client.ui.UIConstants
 import me.owdding.lib.builder.DisplayFactory
 import me.owdding.lib.builder.LayoutBuilder
 import me.owdding.lib.builder.LayoutFactory
-import me.owdding.lib.displays.Display
-import me.owdding.lib.displays.Displays
-import me.owdding.lib.displays.asWidget
-import me.owdding.lib.displays.withIconographicCompat
-import me.owdding.lib.displays.withPadding
-import me.owdding.lib.displays.withTooltip
+import me.owdding.lib.displays.*
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.AbstractWidget
 import net.minecraft.client.gui.components.WidgetSprites
@@ -246,6 +241,6 @@ object WardrobeScreen : Screen(CommonText.EMPTY) {
         WHOLE,
         ;
 
-        override fun getTranslationKey(): String = "skycubed.config.screens.wardrobe.tooltip_type.${name.lowercase()}"
+        override fun getTranslationKey(): String = "${WardrobeConfig.baseTranslation}.tooltip_type.${name.lowercase()}"
     }
 }

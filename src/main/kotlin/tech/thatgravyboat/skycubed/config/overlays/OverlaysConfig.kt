@@ -3,42 +3,43 @@ package tech.thatgravyboat.skycubed.config.overlays
 import com.teamresourceful.resourcefulconfig.api.types.info.Translatable
 import com.teamresourceful.resourcefulconfig.api.types.options.TranslatableValue
 import com.teamresourceful.resourcefulconfigkt.api.CategoryKt
+import tech.thatgravyboat.skycubed.config.overlays.OverlaysConfig.baseTranslation
 
 object OverlaysConfig : CategoryKt("overlays") {
-
     override val name: TranslatableValue = Translated("skycubed.config.overlays")
+    override val baseTranslation: String = name.translation
 
     init {
         category(OverlayPositions)
 
-        obj("info", InfoHudOverlayConfig) { this.translation = "skycubed.config.overlays.info" }
-        obj("rpg", RpgOverlayConfig) { this.translation = "skycubed.config.overlays.rpg" }
-        obj("text", TextOverlaysConfig) { this.translation = "skycubed.config.overlays.text" }
-        obj("tablist", TabListOverlayConfig) { this.translation = "skycubed.config.overlays.tablist" }
-        obj("sack", SackOverlayConfig) { this.translation = "skycubed.config.overlays.sacks" }
-        obj("attribute", AttributeOverlayConfig) { this.translation = "skycubed.config.overlays.attributes" }
-        obj("powerOrb", PowerOrbOverlayConfig) { this.translation = "skycubed.config.overlays.power_orb" }
-        obj("trophyFish", TrophyFishOverlayConfig) { this.translation = "skycubed.config.overlays.trophy_fish" }
-        obj("map", MapOverlayConfig) { this.translation = "skycubed.config.overlays.map" }
-        obj("dungeonmap", DungeonMapOverlayConfig) { this.translation = "skycubed.config.overlays.dungeonmap" }
-        obj("pickupLog", PickupLogOverlayConfig) { this.translation = "skycubed.config.overlays.pickuplog" }
-        obj("commissions", CommissionOverlayConfig) { this.translation = "skycubed.config.overlays.commissions" }
-        obj("npc", NpcOverlayConfig) { this.translation = "skycubed.config.overlays.npc" }
-        obj("bossbar", BossbarOverlayConfig) { this.translation = "skycubed.config.overlays.bossbar" }
-        obj("itemtext", ItemTextOverlayConfig) { this.translation = "skycubed.config.overlays.itemtext" }
+        obj("info", InfoHudOverlayConfig) { translation = "${baseTranslation}.info" }
+        obj("rpg", RpgOverlayConfig) { translation = "${baseTranslation}.rpg" }
+        obj("text", TextOverlaysConfig) { translation = "${baseTranslation}.text" }
+        obj("tablist", TabListOverlayConfig) { translation = "${baseTranslation}.tablist" }
+        obj("sack", SackOverlayConfig) { translation = "${baseTranslation}.sacks" }
+        obj("attribute", AttributeOverlayConfig) { translation = "${baseTranslation}.attributes" }
+        obj("powerOrb", PowerOrbOverlayConfig) { translation = "${baseTranslation}.power_orb" }
+        obj("trophyFish", TrophyFishOverlayConfig) { translation = "${baseTranslation}.trophy_fish" }
+        obj("map", MapOverlayConfig) { translation = "${baseTranslation}.map" }
+        obj("dungeonmap", DungeonMapOverlayConfig) { translation = "${baseTranslation}.dungeonmap" }
+        obj("pickupLog", PickupLogOverlayConfig) { translation = "${baseTranslation}.pickuplog" }
+        obj("commissions", CommissionOverlayConfig) { translation = "${baseTranslation}.commissions" }
+        obj("npc", NpcOverlayConfig) { translation = "${baseTranslation}.npc" }
+        obj("bossbar", BossbarOverlayConfig) { translation = "${baseTranslation}.bossbar" }
+        obj("itemtext", ItemTextOverlayConfig) { translation = "${baseTranslation}.itemtext" }
     }
 
     var coldOverlay by int(80) {
-        this.translation = "skycubed.config.overlays.cold_overlay"
-        this.range = 0..99
+        translation = "cold_overlay"
+        range = 0..99
     }
 
     var movableHotbar by boolean(false) {
-        this.translation = "skycubed.config.overlays.movable_hotbar"
+        translation = "movable_hotbar"
     }
 
     var windOverlay by boolean(false) {
-        this.translation = "skycubed.config.overlays.wind_overlay"
+        translation = "wind_overlay"
     }
 }
 
@@ -47,7 +48,7 @@ enum class HealthDisplay : Translatable {
     NORMAL,
     EFFECTIVE;
 
-    override fun getTranslationKey(): String = "skycubed.config.overlays.health.${name.lowercase()}"
+    override fun getTranslationKey(): String = "${baseTranslation}.health.${name.lowercase()}"
 }
 
 enum class PlayerDisplay : Translatable {
@@ -56,5 +57,5 @@ enum class PlayerDisplay : Translatable {
     UNARMORED,
     ;
 
-    override fun getTranslationKey(): String = "skycubed.config.overlays.rpg.player_display.${name.lowercase()}"
+    override fun getTranslationKey(): String = "${baseTranslation}.rpg.player_display.${name.lowercase()}"
 }

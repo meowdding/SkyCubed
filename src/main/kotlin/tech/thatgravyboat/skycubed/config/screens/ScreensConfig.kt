@@ -4,18 +4,18 @@ import com.teamresourceful.resourcefulconfig.api.types.options.TranslatableValue
 import com.teamresourceful.resourcefulconfigkt.api.CategoryKt
 
 object ScreensConfig : CategoryKt("screens") {
-
     override val name: TranslatableValue = Translated("skycubed.config.screens")
+    override val baseTranslation: String = name.translation
 
     var equipment by boolean(true) {
-        this.translation = "skycubed.config.screens.equipment"
+        translation = "equipment"
     }
 
     var equipmentShowSetsOnClick by boolean(false) {
-        this.translation = "skycubed.config.screens.equipmentShowSetsOnClick"
+        translation = "equipmentShowSetsOnClick"
     }
 
     init {
-        obj("wardrobe", WardrobeConfig) { this.translation = "skycubed.config.screens.wardrobe" }
+        obj("wardrobe", WardrobeConfig) { translation = "${baseTranslation}.wardrobe" }
     }
 }

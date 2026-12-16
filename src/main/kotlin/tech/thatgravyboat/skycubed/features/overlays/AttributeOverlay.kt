@@ -104,7 +104,7 @@ object AttributeOverlay : SkyCubedOverlay {
         LEVEL,
         ;
 
-        override fun getTranslationKey(): String = "skycubed.config.overlays.attributes.elements.${name.lowercase()}"
+        override fun getTranslationKey(): String = "${AttributeOverlayConfig.baseTranslation}.elements.${name.lowercase()}"
 
         companion object {
             val DEFAULT = listOf(STACK, NAME, OWNED, LEVEL)

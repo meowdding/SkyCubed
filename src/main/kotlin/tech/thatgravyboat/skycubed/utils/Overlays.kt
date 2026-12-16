@@ -7,6 +7,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import tech.thatgravyboat.skyblockapi.platform.drawSprite
 import tech.thatgravyboat.skyblockapi.utils.extentions.translated
 import tech.thatgravyboat.skycubed.SkyCubed
+import tech.thatgravyboat.skycubed.config.overlays.OverlaysConfig
 
 @Retention(AnnotationRetention.SOURCE)
 @Target(AnnotationTarget.CLASS)
@@ -58,5 +59,5 @@ enum class OverlayBackgroundConfig : Translatable {
     TRANSLUCENT,
     NO_BACKGROUND;
 
-    override fun getTranslationKey(): String = "skycubed.config.overlays.background.${this.name.lowercase()}"
+    override fun getTranslationKey(): String = "${OverlaysConfig.baseTranslation}.background.${this.name.lowercase()}"
 }
