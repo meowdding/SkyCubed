@@ -18,6 +18,9 @@
                 "modrinth": "Modrinth",
                 "github": "GitHub"
             },
+            "button": {
+                "open": "Open"
+            },
             "general": {
                 "general_separator": {
                     "@value": "General",

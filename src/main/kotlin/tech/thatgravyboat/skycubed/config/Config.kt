@@ -77,7 +77,7 @@ object Config : ConfigKt("skycubed/config") {
 
         button {
             title = "keybinds"
-            text = "Open"
+            text = "skycubed.config.button.open"
             onClick {
                 McClient.setScreen(KeyBindsScreen(McScreen.self, McClient.options))
             }
@@ -85,7 +85,7 @@ object Config : ConfigKt("skycubed/config") {
 
         button {
             title = "overlays"
-            text = "Open"
+            text = "skycubed.config.button.open"
             onClick {
                 McClient.setScreen(EditOverlaysScreen(SkyCubed.MOD_ID, McScreen.self))
             }
@@ -94,7 +94,7 @@ object Config : ConfigKt("skycubed/config") {
 
         button {
             title = "notifications"
-            text = "Open"
+            text = "skycubed.config.button.open"
             onClick {
                 McClient.setScreen(NotificationsScreen())
             }
@@ -102,7 +102,7 @@ object Config : ConfigKt("skycubed/config") {
 
         button {
             title = "sack_hud"
-            text = "Open"
+            text = "skycubed.config.button.open"
             onClick {
                 McClient.setScreen(SackHudEditScreen())
             }
