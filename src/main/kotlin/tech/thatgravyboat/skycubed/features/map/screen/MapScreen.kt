@@ -2,6 +2,7 @@ package tech.thatgravyboat.skycubed.features.map.screen
 
 import earth.terrarium.olympus.client.components.Widgets
 import earth.terrarium.olympus.client.components.dropdown.DropdownState
+import earth.terrarium.olympus.client.components.renderers.WidgetRenderers
 import earth.terrarium.olympus.client.components.textbox.TextBox
 import earth.terrarium.olympus.client.layouts.Layouts
 import earth.terrarium.olympus.client.ui.UIConstants
@@ -20,6 +21,7 @@ import tech.thatgravyboat.skyblockapi.utils.text.Text
 import tech.thatgravyboat.skyblockapi.utils.text.TextProperties.stripped
 import tech.thatgravyboat.skycubed.features.map.Maps
 import tech.thatgravyboat.skycubed.features.map.dev.MapEditor
+import tech.thatgravyboat.skycubed.features.map.pois.ConditionalPoi
 import tech.thatgravyboat.skycubed.features.map.pois.Poi
 import tech.thatgravyboat.skycubed.utils.ResettingState
 import tech.thatgravyboat.skycubed.utils.findFocused
@@ -28,6 +30,7 @@ import kotlin.time.Duration.Companion.milliseconds
 class MapScreen : Screen(CommonText.EMPTY) {
 
     private val search = State.of("")
+    private val showAllConditional = State.of(false)
 
     val openedAt = currentInstant()
     private val map = DropdownState.of(Maps.getMapsForLocation())
@@ -89,6 +92,18 @@ class MapScreen : Screen(CommonText.EMPTY) {
                             { },
                         ),
                     )
+
+                    contents.addChild(
+                        Widgets.button()
+                            .withSize(150, 20)
+                            .withRenderer(
+                                WidgetRenderers.text(Text.of(if (showAllConditional.get()) "Conditional POIs: Always" else "Conditional POIs: Auto")),
+                            )
+                            .withCallback {
+                                showAllConditional.set(!showAllConditional.get())
+                                rebuildWidgets()
+                            },
+                    )
                 }
             },
         ).withChild(
@@ -97,7 +112,11 @@ class MapScreen : Screen(CommonText.EMPTY) {
                 xOffset = xOffset,
                 zOffset = zOffset,
                 scale = scale,
-                filter = { it.enabled && it.filter(search.get()) && (search.get().isNotEmpty() || it.significant) },
+                filter = { poi ->
+                    val bypassConditions = showAllConditional.get() && poi is ConditionalPoi
+                    val passesVisibility = bypassConditions || (poi.enabled && (search.get().isNotEmpty() || poi.significant))
+                    passesVisibility && poi.filter(search.get())
+                },
                 width = this.width,
                 height = this.height - 30,
             ),
