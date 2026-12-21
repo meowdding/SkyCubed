@@ -299,10 +299,6 @@
                 "movable_hotbar": {
                     "@value": "可移动快捷栏",
                     "desc": "允许您在屏幕上移动快捷栏。"
-                },
-                "wind_overlay": {
-                    "@value": "Gone with the Wind叠加层",
-                    "desc": "在您的光标上指示“Gone with the Wind”事件中的风向。"
                 }
             },
             "screens": {

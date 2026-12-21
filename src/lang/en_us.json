@@ -437,10 +437,6 @@
                 "movable_hotbar": {
                     "@value": "Movable Hotbar",
                     "desc": "Allows you to move the hotbar around the screen."
-                },
-                "wind_overlay": {
-                    "@value": "Wind Overlay",
-                    "desc": "Displays the wind indicator from the gone with the Wind event on your cursor."
                 }
             },
             "screens": {

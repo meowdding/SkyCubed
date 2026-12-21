@@ -37,10 +37,6 @@ object OverlaysConfig : CategoryKt("overlays") {
     var movableHotbar by boolean(false) {
         translation = "movable_hotbar"
     }
-
-    var windOverlay by boolean(false) {
-        translation = "wind_overlay"
-    }
 }
 
 enum class HealthDisplay : Translatable {
