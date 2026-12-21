@@ -30,7 +30,8 @@ class DisplayEntityPlayer(
         return _profile
     }
 
-    private val hasNoArmor: Boolean = armor.all(ItemStack::isEmpty)
+    private val hasNoArmor: Boolean
+        get() = armor.all(ItemStack::isEmpty)
 
     override fun getItemBySlot(slot: EquipmentSlot): ItemStack = when (slot) {
         EquipmentSlot.HEAD -> armor.getOrNull(0) ?: ItemStack.EMPTY
