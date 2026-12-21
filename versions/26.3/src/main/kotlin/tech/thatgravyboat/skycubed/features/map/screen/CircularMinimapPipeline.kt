@@ -126,29 +126,26 @@ class CircularMinimapPipRenderer : PictureInPictureRenderer<CircularMinimapPipSt
         val x1 = bounds.width * scale
         val y1 = bounds.height * scale
 
-        ByteBufferBuilder.exactlySized(DefaultVertexFormat.POSITION_TEX_COLOR.vertexSize * 4).use {
-            val buffer = BufferBuilder(it, PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR)
+        val texture = McClient.self.textureManager.getTexture(state.texture)
 
-            buffer.addVertex(0f, 0f, 0f).setUv(u0, v0).setColor(-1)
-            buffer.addVertex(0f, y1, 0f).setUv(u0, v1).setColor(-1)
-            buffer.addVertex(x1, y1, 0f).setUv(u1, v1).setColor(-1)
-            buffer.addVertex(x1, 0f, 0f).setUv(u1, v0).setColor(-1)
-
-            val texture = McClient.self.textureManager.getTexture(state.texture)
-
-            PipelineSubmit.builder(MAP_RENDER_PIPELINE)
-                .textures(TextureSetup.singleTexture(texture.textureView, texture.sampler))
-                .uniform(
-                    CircularMinimapUniform.STORAGE,
-                    CircularMinimapUniform(
-                        Vector2f(bounds.width.toFloat(), bounds.height.toFloat()),
-                        Vector2f(bounds.position.x.toFloat(), bounds.position.y.toFloat()),
-                        Vector2f(state.circleCenterX, state.circleCenterY),
-                        Vector2f(McClient.window.width.toFloat(), McClient.window.height.toFloat()),
-                        state.circleRadius,
-                    ),
-                ).submit(submitNodeCollector)
-        }
+        PipelineSubmit.builder(MAP_RENDER_PIPELINE)
+            .vertices(DefaultVertexFormat.POSITION_TEX_COLOR, PrimitiveTopology.QUADS) {
+                it.addVertex(0f, 0f, 0f).setUv(u0, v0).setColor(-1)
+                it.addVertex(0f, y1, 0f).setUv(u0, v1).setColor(-1)
+                it.addVertex(x1, y1, 0f).setUv(u1, v1).setColor(-1)
+                it.addVertex(x1, 0f, 0f).setUv(u1, v0).setColor(-1)
+            }
+            .textures(TextureSetup.singleTexture(texture.textureView, texture.sampler))
+            .uniform(
+                CircularMinimapUniform.STORAGE,
+                CircularMinimapUniform(
+                    Vector2f(bounds.width.toFloat(), bounds.height.toFloat()),
+                    Vector2f(bounds.position.x.toFloat(), bounds.position.y.toFloat()),
+                    Vector2f(state.circleCenterX, state.circleCenterY),
+                    Vector2f(McClient.window.width.toFloat(), McClient.window.height.toFloat()),
+                    state.circleRadius,
+                ),
+            ).submit(submitNodeCollector)
     }
 
     override fun getTextureLabel(): String = "CircularMinimapPipRenderer"
