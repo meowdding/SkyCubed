@@ -6,15 +6,19 @@ import me.owdding.lib.events.ItemListEvent
 import me.owdding.lib.utils.MeowddingKeybind
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents
 import net.minecraft.client.gui.screens.Screen
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.input.KeyEvent
 import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.client.input.MouseButtonInfo
+import net.minecraft.world.item.ItemStack
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.render.RenderScreenBackgroundEvent
 import tech.thatgravyboat.skyblockapi.api.events.screen.ScreenInitializedEvent
 import tech.thatgravyboat.skyblockapi.api.events.screen.ScreenKeyPressedEvent
 import tech.thatgravyboat.skyblockapi.api.events.screen.ScreenMouseClickEvent
 import tech.thatgravyboat.skyblockapi.api.events.screen.ScreenMouseReleasedEvent
+import tech.thatgravyboat.skyblockapi.api.profile.items.loadout.ArmorWardrobeAPI
+import tech.thatgravyboat.skyblockapi.api.profile.items.loadout.WardrobeSlot
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.match
 import tech.thatgravyboat.skyblockapi.utils.text.TextProperties.stripped
@@ -30,6 +34,12 @@ object WardrobeFeature {
     var isEditing = false
 
     val wardrobeKeyBinds: MutableMap<MeowddingKeybind, Int> = mutableMapOf()
+
+    private var lastWidth = -1
+    private var lastHeight = -1
+    private var lastTitle = ""
+    private var currentPage = -1
+    private var lastSlotsHash = 0
 
     init {
         for (slot in 1..9) {
@@ -57,24 +67,65 @@ object WardrobeFeature {
         ] = 53
     }
 
+    private fun List<WardrobeSlot>.contentHash(): Int {
+        var result = 1
+
+        for (slot in this) {
+            result = 31 * result + slot.id
+            result = 31 * result + slot.locked.hashCode()
+
+            for (stack in slot.slots) {
+                result = 31 * result + ItemStack.hashItemAndComponents(stack)
+                result = 31 * result + stack.count
+            }
+        }
+
+        return result
+    }
+
     @Subscription
     private fun onContainerRender(event: RenderScreenBackgroundEvent) {
         if (!event.screen.isEnabled() || isEditing) return
 
-        var currentPage = -1
-        regex.match(event.screen.title.stripped, "currentPage") { (page) ->
-            currentPage = page.toIntOrNull() ?: 0
+        val title = event.screen.title.stripped
+        if (title != lastTitle) {
+            lastTitle = title
+            currentPage = -1
+            regex.match(title, "currentPage") { (page) ->
+                currentPage = page.toIntOrNull() ?: 0
+            }
         }
 
         if (currentPage == -1) return
 
         event.cancel()
 
-        WardrobeScreen.screen = event.screen
         WardrobeScreen.currentPage = currentPage
 
+        val slots = ArmorWardrobeAPI.slots
+        val slotsHash = slots.contentHash()
+        val width = event.screen.width
+        val height = event.screen.height
+        val screen = event.screen
+        val menu = (screen as? AbstractContainerScreen<*>)?.menu
+
+        if (
+            slotsHash != lastSlotsHash ||
+            width != lastWidth ||
+            height != lastHeight ||
+            screen !== WardrobeScreen.screen ||
+            menu?.stateId != WardrobeScreen.menu?.stateId
+        ) {
+            lastSlotsHash = slotsHash
+            lastWidth = width
+            lastHeight = height
+
+            WardrobeScreen.setScreen(screen, menu)
+            WardrobeScreen.slots = slots
+            WardrobeScreen.init(width, height)
+        }
+
         val (mouseX, mouseY) = McClient.mouse
-        WardrobeScreen.init(event.screen.width, event.screen.height)
         WardrobeScreen.fullyRender(event.graphics, mouseX.toInt(), mouseY.toInt(), 0f)
     }
 
@@ -109,7 +160,7 @@ object WardrobeFeature {
         } else {
             if (shouldClose) {
                 event.screen.onClose()
-                WardrobeScreen.screen = null
+                WardrobeScreen.removed()
             }
         }
 
