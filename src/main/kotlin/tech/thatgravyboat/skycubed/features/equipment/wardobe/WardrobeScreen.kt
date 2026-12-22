@@ -17,6 +17,7 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.resources.Identifier
 import net.minecraft.world.item.ItemStack
+import net.minecraft.world.item.Items
 import tech.thatgravyboat.skyblockapi.api.profile.items.loadout.ArmorWardrobeAPI
 import tech.thatgravyboat.skyblockapi.api.profile.items.loadout.WardrobeSlot
 import tech.thatgravyboat.skyblockapi.helpers.McPlayer
@@ -80,6 +81,7 @@ object WardrobeScreen : Screen(CommonText.EMPTY) {
         }
 
     var currentPage = 0
+    var probablyHasBackArrow = false
 
     override fun init() {
         val uiHeight = (this.height * 0.9).toInt()
@@ -90,8 +92,14 @@ object WardrobeScreen : Screen(CommonText.EMPTY) {
         val footer = LayoutFactory.horizontal(BUTTON_SPACING) {
             val menu = (screen as? AbstractContainerScreen<*>)?.menu
 
-            createButton(UIConstants.DARK_BUTTON, "Back") {
-                menu?.let { it.click(it.slots[GO_BACK_SLOT]) }
+            val backItem = menu?.slots?.getOrNull(GO_BACK_SLOT)?.item?.typeHolder()?.value()
+            if (backItem != Items.AIR) {
+                probablyHasBackArrow = backItem == Items.ARROW
+            }
+            if (probablyHasBackArrow) {
+                createButton(UIConstants.DARK_BUTTON, "Back") {
+                    menu?.let { it.click(it.slots[GO_BACK_SLOT]) }
+                }
             }
 
             createButton(UIConstants.DANGER_BUTTON, "Close") {
@@ -236,6 +244,7 @@ object WardrobeScreen : Screen(CommonText.EMPTY) {
         .let(::widget)
 
     enum class WardrobeTooltipType : Translatable {
+        @Suppress("unused")
         NONE,
         MINIMAL,
         WHOLE,

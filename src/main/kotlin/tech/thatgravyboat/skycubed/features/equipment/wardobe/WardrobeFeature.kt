@@ -6,6 +6,7 @@ import me.owdding.lib.events.ItemListEvent
 import me.owdding.lib.utils.MeowddingKeybind
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents
 import net.minecraft.client.gui.screens.Screen
+import net.minecraft.client.gui.screens.inventory.ContainerScreen
 import net.minecraft.client.input.KeyEvent
 import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.client.input.MouseButtonInfo
@@ -20,6 +21,7 @@ import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.match
 import tech.thatgravyboat.skyblockapi.utils.text.TextProperties.stripped
 import tech.thatgravyboat.skycubed.SkyCubed
 import tech.thatgravyboat.skycubed.config.screens.WardrobeConfig
+import tech.thatgravyboat.skycubed.features.equipment.wardobe.WardrobeScreen.probablyHasBackArrow
 import tech.thatgravyboat.skycubed.utils.Utils
 import tech.thatgravyboat.skycubed.utils.Utils.fullyRender
 
@@ -131,6 +133,9 @@ object WardrobeFeature {
             }
         } else {
             isEditing = false
+            if (event.screen !is WardrobeScreen) {
+                probablyHasBackArrow = event.screen is ContainerScreen
+            }
         }
     }
 
