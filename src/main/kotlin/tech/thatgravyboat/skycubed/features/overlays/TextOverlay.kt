@@ -6,6 +6,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.ai.attributes.Attributes
 import tech.thatgravyboat.skyblockapi.api.location.LocationAPI
+import tech.thatgravyboat.skyblockapi.api.location.SkyBlockIsland
 import tech.thatgravyboat.skyblockapi.api.profile.StatsAPI
 import tech.thatgravyboat.skyblockapi.helpers.McPlayer
 import tech.thatgravyboat.skyblockapi.platform.drawString
@@ -75,7 +76,7 @@ class TextOverlay(
                 },
             ),
             TextOverlay(
-                Text.of("Vitality"), OverlayPositions.vitality, { TextOverlaysConfig.vitalityEnabled },
+                Text.of("Vitality"), OverlayPositions.vitality, { TextOverlaysConfig.vitalityEnabled && !SkyBlockIsland.THE_RIFT.inIsland() },
                 {
                     Text.of("\ue028 ${StatsAPI.vitality}/${StatsAPI.maxVitality}", TextColor.RED)
                 },

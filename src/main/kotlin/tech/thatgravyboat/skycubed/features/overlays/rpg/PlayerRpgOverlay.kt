@@ -9,6 +9,7 @@ import net.minecraft.resources.Identifier
 import net.minecraft.world.effect.MobEffects
 import tech.thatgravyboat.skyblockapi.api.area.mining.GlaciteAPI
 import tech.thatgravyboat.skyblockapi.api.area.mining.HollowsAPI
+import tech.thatgravyboat.skyblockapi.api.area.rift.RiftAPI
 import tech.thatgravyboat.skyblockapi.api.datatype.DataTypes
 import tech.thatgravyboat.skyblockapi.api.datatype.getData
 import tech.thatgravyboat.skyblockapi.api.location.LocationAPI
@@ -28,6 +29,7 @@ import tech.thatgravyboat.skycubed.utils.RegisterOverlay
 import tech.thatgravyboat.skycubed.utils.Utils
 import tech.thatgravyboat.skycubed.utils.blitSpritePercent
 import tech.thatgravyboat.skycubed.utils.drawScaledString
+import kotlin.time.Duration
 
 @RegisterOverlay
 object PlayerRpgOverlay : BackgroundLessSkyCubedOverlay {
@@ -38,6 +40,7 @@ object PlayerRpgOverlay : BackgroundLessSkyCubedOverlay {
     private val HEALTH_WITHER = SkyCubed.id("rpg/health/wither")
     private val ABSORPTION = SkyCubed.id("rpg/health/absorption")
     private val VITALITY = SkyCubed.id("rpg/vitality")
+    private val RIFTTIME = SkyCubed.id("rpg/rift-time")
     private val MANA = SkyCubed.id("rpg/mana/normal")
     private val MANA_DEPLETED = SkyCubed.id("rpg/mana/depleted")
     private val MANA_NEEDED = SkyCubed.id("rpg/mana/needed")
@@ -60,8 +63,6 @@ object PlayerRpgOverlay : BackgroundLessSkyCubedOverlay {
 
         val healthPercent = StatsAPI.health.toFloat() / StatsAPI.maxHealth.toFloat()
         val absorptionPercent = healthPercent - 1f
-
-        val vitalityPercent = StatsAPI.vitality.toFloat() / StatsAPI.maxVitality.toFloat()
 
         val totalManaPool = StatsAPI.maxMana.toFloat() + StatsAPI.overflowMana
         val overflowPercent = StatsAPI.overflowMana.toFloat() / totalManaPool
@@ -104,8 +105,17 @@ object PlayerRpgOverlay : BackgroundLessSkyCubedOverlay {
             graphics.blitSpritePercent(ABSORPTION, positions.health, absorptionPercent)
         }
 
-        if (positions.vitality != null) {
-            graphics.blitSpritePercent(VITALITY, positions.vitality, vitalityPercent)
+        if (SkyBlockIsland.THE_RIFT.inIsland()) {
+            if (positions.riftTime != null) {
+                val maxTime = RiftAPI.maxTime ?: return
+                val riftTimePercent = (RiftAPI.time ?: Duration.ZERO).inWholeMilliseconds.toFloat() / maxTime.inWholeMilliseconds
+                graphics.blitSpritePercent(RIFTTIME, positions.riftTime, riftTimePercent)
+            }
+        } else {
+            if (positions.vitality != null) {
+                val vitalityPercent = StatsAPI.vitality.toFloat() / StatsAPI.maxVitality.toFloat()
+                graphics.blitSpritePercent(VITALITY, positions.vitality, vitalityPercent)
+            }
         }
 
         if (positions.mana != null) {
