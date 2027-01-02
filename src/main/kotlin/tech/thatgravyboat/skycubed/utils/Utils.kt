@@ -26,16 +26,11 @@ object Utils {
     }
 
     fun Screen.fullyRender(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float) {
-        this.extractRenderStateWithTooltipAndSubtitles(graphics, mouseX, mouseY, partialTicks)
+        //~ if >=26.4 'graphics, mouseX, mouseY, partialTicks' -> 'graphics/*, mouseX, mouseY, partialTicks*/'
+        this.extractRenderStateWithTooltipAndSubtitles(graphics/*, mouseX, mouseY, partialTicks*/)
     }
 
     fun PlayerInfo.toSkin(): PlayerSkin = this.skin
-
-    fun resetCursor() {
-        // TODO: what
-        //? if < 1.21.9
-        //com.teamresourceful.resourcefullib.client.utils.CursorUtils.setDefault()
-    }
 
     fun tristate(boolean: Boolean?): TriState = when (boolean) {
         true -> TriState.TRUE

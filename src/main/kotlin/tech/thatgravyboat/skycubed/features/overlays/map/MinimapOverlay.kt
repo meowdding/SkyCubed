@@ -35,10 +35,11 @@ object MinimapOverlay : BackgroundLessSkyCubedOverlay {
 
     private var display: Display? = null
 
-    override fun extract(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float) {
+    override fun extract(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTicks*/) {
         if (display != null && MapOverlayConfig.enabled) {
             display!!.extract(graphics)
         } else if (DungeonMapOverlay.canRender) {
+            val partialTicks = graphics.partialTicks()
             DungeonMapOverlay.extract(graphics, partialTicks)
         }
     }

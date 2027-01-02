@@ -13,7 +13,7 @@ import me.owdding.lib.waypoints.MeowddingWaypoint
 import me.owdding.lib.waypoints.MeowddingWaypointHandler
 import me.owdding.lib.waypoints.MeowddingWaypointTag
 import net.minecraft.client.gui.components.AbstractWidget
-import net.minecraft.world.item.DyeColor
+import net.minecraft.util.CommonColors
 import net.minecraft.world.phys.Vec3
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.helpers.McScreen
@@ -50,7 +50,7 @@ object MapWaypointsScreen {
                         .withCallback {
                             MeowddingWaypoint(Vec3(x + 0.5, 0.0, z + 0.5)) {
                                 withName(Text.of(state.get()).withColor(TextColor.BLUE))
-                                withColor(DyeColor.WHITE.textureDiffuseColor)
+                                withColor(CommonColors.WHITE)
                                 withNormalRenderTypes()
                                 withRemovalDistance()
                                 withIgnoreY()
@@ -78,7 +78,7 @@ object MapWaypointsScreen {
                         val pos = poi.first.position
                         MeowddingWaypoint(Vec3(pos.x - 1.0, pos.y.toDouble(), pos.z - 1.0)) {
                             withName(poi.first.tooltip.firstOrNull() ?: Text.of("Waypoint"))
-                            withColor(DyeColor.PURPLE.textureDiffuseColor)
+                            withColor(CommonColors.DARK_PURPLE)
                             withNormalRenderTypes()
                             withRemovalDistance()
                             withTags(MeowddingWaypointTag.SHARABLE)
@@ -87,7 +87,7 @@ object MapWaypointsScreen {
                 }
                 else -> ContextMenu.open { menu ->
                     menu.button(CONTEXT_CREATE) {
-                        val (x, z) = widget.getWorldPosition(mouseX, mouseY)
+                        val [x, z] = widget.getWorldPosition(mouseX, mouseY)
                         openModal(x.roundToInt(), z.roundToInt())
                     }
                 }

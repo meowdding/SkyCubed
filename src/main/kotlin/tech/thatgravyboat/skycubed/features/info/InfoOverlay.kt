@@ -38,7 +38,6 @@ object InfoOverlay : BackgroundLessSkyCubedOverlay {
     override val name: Component = Component.literal("Info Overlay")
     override val position: ConfigPosition = ConfigPosition(0, 0)
         get() {
-            //~if >= 26.2 'gui.bossOverlay' -> 'gui.hud.bossOverlay'
             val bossEvents = (McClient.gui.hud.bossOverlay as? BossHealthOverlayAccessor)?.events
             val modifier: Int = bossEvents.let { events ->
                 var modifier = 0
@@ -68,7 +67,7 @@ object InfoOverlay : BackgroundLessSkyCubedOverlay {
     override val properties: Collection<EditableProperty> = setOf(EditableProperty.Y, EditableProperty.SCALE, EditableProperty.MISC)
     override val actualBounds: Pair<Int, Int> = 34 to 34
 
-    override fun extract(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractWithBackground(graphics: GuiGraphicsExtractor/*, mouseX, mouseY*/) {
         graphics.drawSprite(BaseInfoDisplay.BASE, 0, 0, 34, 34)
         BaseInfoDisplay.baseDisplay.extract(graphics, 0, 0)
 
@@ -84,7 +83,7 @@ object InfoOverlay : BackgroundLessSkyCubedOverlay {
             }
             val display = override ?: overlays.firstOrNull { it.shouldDisplay() } ?: return@forEach
 
-            val (xOffset, horizontalAlignment) = when (location) {
+            val [xOffset, horizontalAlignment] = when (location) {
                 InfoLocation.TOP_LEFT, InfoLocation.BOTTOM_LEFT -> 0 to 1f
                 InfoLocation.TOP_RIGHT, InfoLocation.BOTTOM_RIGHT -> 34 to 0f
             }

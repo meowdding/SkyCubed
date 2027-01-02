@@ -62,9 +62,12 @@ class MapsWidget(
     private val showPlayer = Maps.getMapsForLocation() == map
 
 
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTicks*/) {
         val (posX, posY) = graphics.getTranslation()
         val (scaleX, scaleY) = graphics.getScale()
+        val partialTicks = graphics.partialTicks()
+        val mouseX = graphics.mouseX()
+        val mouseY = graphics.mouseY()
 
         graphics.scissor(x, y, width, height) {
             graphics.pushPop {
@@ -72,7 +75,7 @@ class MapsWidget(
                 graphics.scale(scale, scale)
                 graphics.translate(-xOffset.toFloat(), -zOffset.toFloat())
 
-                val headRot = Mth.rotLerp(partialTick, McPlayer.self!!.yHeadRotO, McPlayer.self!!.yHeadRot)
+                val headRot = Mth.rotLerp(partialTicks, McPlayer.self!!.yHeadRotO, McPlayer.self!!.yHeadRot)
                 // TODO: fix, in 1.21.8 the code for this seems to be broken if rotating the texture, needs to be fixed.
                 if (rotate.get() && shape == MapShape.SQUARE) {
                     graphics.rotate(180 - headRot, xOffset + width / 2, zOffset + height / 2)

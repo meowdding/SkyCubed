@@ -58,8 +58,8 @@ object PlayerRpgOverlay : BackgroundLessSkyCubedOverlay {
     override val position: ConfigPosition = OverlayPositions.rpg
     override val actualBounds: Pair<Int, Int> get() = RpgOverlayPositionHandler.positions.base.let { it.width to it.height }
 
-    override fun extract(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
-        val (baseWidth, baseHeight) = RpgOverlayPositionHandler.positions.base.let { it.width to it.height }
+    override fun extractWithBackground(graphics: GuiGraphicsExtractor/*, mouseX, mouseY*/) {
+        val [baseWidth, baseHeight] = RpgOverlayPositionHandler.positions.base.let { it.width to it.height }
 
         val healthPercent = StatsAPI.health.toFloat() / StatsAPI.maxHealth.toFloat()
         val absorptionPercent = healthPercent - 1f
@@ -72,7 +72,7 @@ object PlayerRpgOverlay : BackgroundLessSkyCubedOverlay {
         val xpPercent = McPlayer.xpLevelProgress
         val skyblockLevelPercent = ProfileAPI.sbLevelProgress / 100f
 
-        val (extraPercent, extraSprite, showExtra) = when {
+        val (percent, sprite, show) = when {
             GlaciteAPI.inGlaciteTunnels() && GlaciteAPI.cold > 0 -> ExtraElement(GlaciteAPI.cold / 100f, COLD)
             SkyBlockIsland.CRYSTAL_HOLLOWS.inIsland() -> {
                 when {
@@ -135,9 +135,9 @@ object PlayerRpgOverlay : BackgroundLessSkyCubedOverlay {
             }
         }
 
-        if (showExtra && positions.extraBase != null && positions.extraBar != null) {
+        if (show && positions.extraBase != null && positions.extraBar != null) {
             graphics.drawSprite(EXTRA_BASE, positions.extraBase)
-            graphics.blitSpritePercent(extraSprite, positions.extraBar, extraPercent)
+            graphics.blitSpritePercent(sprite, positions.extraBar, percent)
         }
     }
 

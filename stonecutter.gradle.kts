@@ -1,10 +1,128 @@
+import dev.kikugie.stonecutter.build.config.ReplacementContainer
+
 plugins {
     id("dev.kikugie.stonecutter")
     id("net.fabricmc.fabric-loom") apply false
 }
-stonecutter active "26.3"
+stonecutter active "26.4"
 
 stonecutter parameters {
     swaps["mod_version"] = "\"" + property("version") + "\";"
     swaps["minecraft"] = "\"" + node.metadata.version + "\";"
+
+    fun ReplacementContainer.StringReplacementSpec.rename(
+        from: String,
+        to: String,
+        prefix: String? = null
+    ) {
+        val prefix = prefix?.plus(".") ?: ""
+        replace("import $prefix$from;", "import $prefix$to;")
+        replace("import $prefix$from as ${to.substringAfterLast('.')}", "import $prefix$to")
+    }
+
+    fun ReplacementContainer.StringReplacementSpec.move(
+        from: String,
+        to: String,
+        prefix: String? = null
+    ) {
+        val prefix = prefix?.plus(".") ?: ""
+        replace("$prefix$from".replace('/', '.'), "$prefix$to".replace('/', '.'))
+        replace("$prefix$from".replace('.', '/'), "$prefix$to".replace('.', '/'))
+    }
+
+    class PackageMover(val fromPackage: String, val toPackage: String) {
+        fun ReplacementContainer.StringReplacementSpec.moveRelative(vararg names: String) {
+            names.forEach { name ->
+                move("$fromPackage.$name", "$toPackage.$name")
+            }
+        }
+        fun ReplacementContainer.StringReplacementSpec.move(vararg relatives: Pair<String, String>) {
+            relatives.forEach { (old, new) ->
+                move("$fromPackage.$old", "$toPackage.$new")
+            }
+        }
+        fun ReplacementContainer.StringReplacementSpec.moveAndRename(vararg relatives: Pair<String, String>) {
+            relatives.forEach { (old, new) ->
+                rename("$fromPackage.$old", "$toPackage.$new")
+            }
+        }
+    }
+
+    fun movePackage(
+        from: String,
+        to: String,
+        callback: PackageMover.() -> Unit
+    ) = PackageMover(from, to).callback()
+
+    val minecraft = "net.minecraft"
+    val blaze3d = "com.mojang.blaze3d"
+    val renderpearl = "com.mojang.renderpearl.api"
+
+    replacements {
+        string(current.version == "26.3") {
+            move("$blaze3d.pipeline.RenderPipeline", "$renderpearl.pipeline.RenderPipeline")
+            move("$blaze3d.vertex.VertexFormat", "$renderpearl.vertex.VertexFormat")
+        }
+
+        string(current.parsed > "26.2") {
+
+            rename("EnderMan", "Enderman", "$minecraft.world.entity.monster")
+            rename("DynamicUniformStorage", "DynamicGpuDataStorage", "$minecraft.client.renderer")
+            move("me.owdding.lib.platform.screens.*", "net.minecraft.client.input.*")
+
+            move("me.owdding.lib.platform.screens.BaseParentWidget", "earth.terrarium.olympus.client.components.base.BaseParentWidget")
+
+            movePackage(blaze3d, renderpearl) {
+                moveRelative(
+                    "GpuFormat",
+                    "buffers.GpuBuffer",
+                    "buffers.GpuBufferSlice",
+                    "pipeline.BindGroupLayout",
+                    "pipeline.BlendFunction",
+                    "pipeline.ColorTargetState",
+                    "pipeline.DepthStencilState",
+                    "textures.FilterMode",
+                    "textures.GpuTexture",
+                    "textures.GpuTextureView",
+                )
+                move(
+                    "systems.RenderPass" to "commands.RenderPass",
+                    "systems.GpuDevice" to "device.GpuDevice",
+                    "platform.CompareOp" to "pipeline.CompareOp",
+                    "IndexType" to "pipeline.IndexType",
+                    "PrimitiveTopology" to "pipeline.PrimitiveTopology",
+                    "shaders.UniformType" to "pipeline.UniformType",
+                )
+            }
+
+            rename("PipelineRenderer", "PipelineSubmit", "earth.terrarium.olympus.client.pipelines.renderer")
+        }
+
+        string(current.parsed > "26.3") {
+            replace(
+                "override fun extract(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float)",
+                "override fun extract(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTicks*/)"
+            )
+            replace(
+                "override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float)",
+                "override fun extractBackground(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTick*/)"
+            )
+            replace("super.extractBackground(graphics, mouseX, mouseY, partialTick)", "super.extractBackground(graphics/*, mouseX, mouseY, partialTick*/)")
+            replace(
+                "override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float)",
+                "override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTicks*/)"
+            )
+
+            replace(
+                "override fun extractWithBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int)",
+                "override fun extractWithBackground(graphics: GuiGraphicsExtractor/*, mouseX, mouseY*/)"
+            )
+
+            replace("/*graphics.*/mouseX", "graphics.mouseX()")
+            replace("/*graphics.*/mouseY", "graphics.mouseY()")
+            replace("/*graphics.*/partialTicks", "graphics.partialTicks()")
+
+            move("$minecraft.client.renderer.RenderPipelines", "$minecraft.client.renderer.pipeline.RenderPipelines")
+        }
+    }
 }

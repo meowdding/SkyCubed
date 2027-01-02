@@ -21,7 +21,7 @@ data class EffigyPoi(
 
     override val id: String = "effigy"
     override var position: Vector3i
-        get() = RiftAPI.effieges.getOrNull(index)?.pos?.let { Vector3i(it.x, it.y, it.z) } ?: Vector3i()
+        get() = RiftAPI.effigies.getOrNull(index)?.pos?.let { Vector3i(it.x, it.y, it.z) } ?: Vector3i()
         set(_) {}
     override val bounds: Vector2i = Vector2i(6, 6)
     override val display: Display = Displays.sprite(
@@ -29,7 +29,7 @@ data class EffigyPoi(
         6,
         6
     )
-    override val enabled: Boolean get() = RiftAPI.effieges.getOrNull(index)?.enabled?.not() ?: false
+    override val enabled: Boolean get() = RiftAPI.effigies.getOrNull(index)?.enabled?.not() ?: false
     override val tooltip: MutableList<Component> = mutableListOf(
         Text.of("Effigy") { color = TextColor.RED },
         CommonText.EMPTY,
@@ -40,7 +40,7 @@ data class EffigyPoi(
     )
 
     override fun click() {
-        println(RiftAPI.effieges.getOrNull(index))
+        println(RiftAPI.effigies.getOrNull(index))
     }
 
     companion object {

@@ -18,8 +18,8 @@ import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.OnlyIn
 import tech.thatgravyboat.skyblockapi.api.events.location.TrophyCaughtEvent
 import tech.thatgravyboat.skyblockapi.api.events.profile.ProfileChangeEvent
-import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvOpenedEvent
-import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvRequired
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerEvent
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerRequired
 import tech.thatgravyboat.skyblockapi.api.events.screen.ContainerCloseEvent
 import tech.thatgravyboat.skyblockapi.api.location.SkyBlockIsland
 import tech.thatgravyboat.skyblockapi.helpers.McClient
@@ -32,11 +32,7 @@ import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.bold
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.color
 import tech.thatgravyboat.skycubed.config.overlays.OverlayPositions
 import tech.thatgravyboat.skycubed.config.overlays.TrophyFishOverlayConfig
-import tech.thatgravyboat.skycubed.utils.CachedValue
-import tech.thatgravyboat.skycubed.utils.OverlayBackgroundConfig
-import tech.thatgravyboat.skycubed.utils.RegisterOverlay
-import tech.thatgravyboat.skycubed.utils.SkyCubedOverlay
-import tech.thatgravyboat.skycubed.utils.invalidateCache
+import tech.thatgravyboat.skycubed.utils.*
 import kotlin.time.Duration.Companion.seconds
 
 @Module
@@ -77,7 +73,7 @@ object TrophyFishOverlay : SkyCubedOverlay {
         listOf(title, *TrophyFishType.entries.map { it.createDisplay() }.toTypedArray()).toColumn()
     }
 
-    override fun extractWithBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractWithBackground(graphics: GuiGraphicsExtractor/*, mouseX, mouseY*/) {
         display.extract(graphics)
     }
 
@@ -111,7 +107,7 @@ object TrophyFishOverlay : SkyCubedOverlay {
 
         if (config.hideUnlocked && caught[3].value > 0) return@horizontal
         display(Displays.item(this@createDisplay.diamond))
-        caught.forEach { (t, a) ->
+        caught.forEach { [t, a] ->
             val unlocked = a > 0
             if (config.hideUnlocked && unlocked) return@forEach
             if (config.showNumbers) {
@@ -132,8 +128,8 @@ object TrophyFishOverlay : SkyCubedOverlay {
         }
     }
 
-    @OptIn(SkyBlockPvRequired::class)
-    @Subscription(event = [TrophyCaughtEvent.Fish::class, SkyBlockPvOpenedEvent::class, ContainerCloseEvent::class, ProfileChangeEvent::class])
+    @OptIn(ProfileViewerRequired::class)
+    @Subscription(event = [TrophyCaughtEvent.Fish::class, ProfileViewerEvent.Opened::class, ContainerCloseEvent::class, ProfileChangeEvent::class])
     @OnlyIn(SkyBlockIsland.CRIMSON_ISLE)
     private fun onInvalidate() = ::display.invalidateCache()
 }

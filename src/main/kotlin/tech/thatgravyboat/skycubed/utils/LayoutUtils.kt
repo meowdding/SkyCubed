@@ -37,7 +37,7 @@ abstract class SkyCubedScreen(title: Component = CommonComponents.EMPTY) : Scree
     fun LayoutElement.applyAsRenderable() {
         this.visitWidgets {
             it.isFocused = true
-            this@SkyCubedScreen.addRenderableOnly(it)
+            this@SkyCubedScreen.renderables.add(it)
         }
     }
 
@@ -55,7 +55,8 @@ abstract class SkyCubedScreen(title: Component = CommonComponents.EMPTY) : Scree
         allwaysShowScrollBar: Boolean = false,
     ): Layout {
         this.arrangeElements()
-        val widget = LayoutWidget(this).also { it.visible = true }.withStretchToContentSize()
+        //~ if >26.3 'it.visible' -> 'it.isVisible'
+        val widget = LayoutWidget(this).also { it.isVisible = true }.withStretchToContentSize()
 
         return LayoutFactory.frame(width, height) {
             widget(widget.asScrollable(width, height, init, allwaysShowScrollBar))
@@ -69,7 +70,8 @@ abstract class SkyCubedScreen(title: Component = CommonComponents.EMPTY) : Scree
         allwaysShowScrollBar: Boolean = false,
     ): LayoutWidget<FrameLayout> {
         this.arrangeElements()
-        val widget = LayoutWidget(this).also { it.visible = true }.withStretchToContentSize()
+        //~ if >26.3 'it.visible' -> 'it.isVisible'
+        val widget = LayoutWidget(this).also { it.isVisible = true }.withStretchToContentSize()
 
         return widget.asScrollable(width, height, init, allwaysShowScrollBar)
     }

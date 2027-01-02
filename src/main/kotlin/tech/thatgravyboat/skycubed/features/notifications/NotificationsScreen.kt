@@ -28,8 +28,8 @@ class NotificationsScreen : Overlay(McScreen.self) {
 
     private val category: DropdownState<String?> = DropdownState.empty()
 
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTicks)
+    override fun extractBackground(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTick*/) {
+        super.extractBackground(graphics/*, mouseX, mouseY, partialTick*/)
         this.extractTransparentBackground(graphics)
         graphics.drawSprite(
             UIConstants.MODAL,

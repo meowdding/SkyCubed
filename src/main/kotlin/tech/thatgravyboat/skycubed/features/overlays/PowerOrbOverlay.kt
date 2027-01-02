@@ -60,9 +60,9 @@ object PowerOrbOverlay : SkyCubedOverlay {
             orbs = orbs.filter {
                 it.value.timeLeft > Duration.ZERO && it.key.isAlive
             }.toMutableMap()
-            val (entity, orb, inRange) = orbs.toList().map { (entity, orb) ->
+            val [entity, orb, inRange] = orbs.toList().map { [entity, orb] ->
                 Triple(entity, orb, sqrt(McPlayer.distanceSqr(entity.position())) <= orb.deployable.range())
-            }.maxByOrNull { (_, orb, inRange) ->
+            }.maxByOrNull { [_, orb, inRange] ->
                 (if (inRange) Deployable.entries.size else 0) + orb.deployable.ordinal
             } ?: return@vertical
             horizontal(5, alignment = Alignment.CENTER) {
@@ -100,7 +100,7 @@ object PowerOrbOverlay : SkyCubedOverlay {
         }
     }
 
-    override fun extract(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractWithBackground(graphics: GuiGraphicsExtractor/*, mouseX, mouseY*/) {
         display.extract(graphics)
     }
 

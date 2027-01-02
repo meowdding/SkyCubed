@@ -54,7 +54,7 @@ object SackOverlay : SkyCubedOverlay {
         }
     }
 
-    override fun extract(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractWithBackground(graphics: GuiGraphicsExtractor/*, mouseX, mouseY*/) {
         display.extract(graphics)
     }
 

@@ -17,17 +17,12 @@ import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.helpers.McLevel
 import tech.thatgravyboat.skyblockapi.utils.extentions.pushPop
 import java.util.function.Supplier
-import java.util.function.Function
 
-//? 26.1
-//import net.minecraft.client.renderer.MultiBufferSource
-
-//~ if >= 26.2 '(buffer: MultiBufferSource.BufferSource) : ' -> '() : ', '(buffer)' -> '()'
 class SpinningItemRenderer() : PictureInPictureRenderer<SpinningItemRenderState>() {
 
     override fun getRenderStateClass(): Class<SpinningItemRenderState> = SpinningItemRenderState::class.java
 
-    override fun renderToTexture(state: SpinningItemRenderState, stack: PoseStack/*? >= 26.2 >> ')'*/, submitNodeCollector: SubmitNodeCollector) {
+    override fun renderToTexture(state: SpinningItemRenderState, stack: PoseStack, submitNodeCollector: SubmitNodeCollector) {
         stack.pushPop {
             stack.translate(0f, state.bounds.height() / -2f - 3f, 0f)
             stack.scale(20f, 20f, 20f)
@@ -44,16 +39,9 @@ class SpinningItemRenderer() : PictureInPictureRenderer<SpinningItemRenderState>
             //~ }
 
             val item = state.item
-            //~ if >= 26.2 '.lighting' -> '.lighting()'
             McClient.self.gameRenderer.lighting().setupFor(if (item.usesBlockLight()) Lighting.Entry.ITEMS_3D else Lighting.Entry.ITEMS_FLAT)
 
-            //? 26.1 {
-            /*val featureRenderer = McClient.self.gameRenderer.featureRenderDispatcher
-            val submitNodeCollector = featureRenderer.submitNodeStorage
-            *///? }
             item.submit(stack, submitNodeCollector, 15728880, OverlayTexture.NO_OVERLAY, 0)
-            //? 26.1
-            //featureRenderer.renderAllFeatures()
         }
     }
 
@@ -92,10 +80,7 @@ data class SpinningItemRenderState(
         Matrix3x2f(pose),
     )
 
-    //? if >= 26.2 {
     override fun getFactory(): Supplier<PictureInPictureRenderer<SpinningItemRenderState>> = Supplier { SpinningItemRenderer() }
-    //? } else
-    //override fun getFactory(): Function<MultiBufferSource.BufferSource, PictureInPictureRenderer<SpinningItemRenderState>> = Function { buffer -> SpinningItemRenderer(buffer) }
 
     override val shrinkToScissor: Boolean get() = false
     override val x0: Int = bounds.left()

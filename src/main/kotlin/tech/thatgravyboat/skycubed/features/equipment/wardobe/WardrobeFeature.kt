@@ -22,7 +22,6 @@ import tech.thatgravyboat.skyblockapi.utils.text.TextProperties.stripped
 import tech.thatgravyboat.skycubed.SkyCubed
 import tech.thatgravyboat.skycubed.config.screens.WardrobeConfig
 import tech.thatgravyboat.skycubed.features.equipment.wardobe.WardrobeScreen.probablyHasBackArrow
-import tech.thatgravyboat.skycubed.utils.Utils
 import tech.thatgravyboat.skycubed.utils.Utils.fullyRender
 
 @Module
@@ -39,23 +38,23 @@ object WardrobeFeature {
                 MeowddingKeybind(
                     SkyCubed.id("wardrobe"),
                     "skycubed.key.wardrobe.slot.$slot",
-                    InputConstants.UNKNOWN.value
-                )
+                    InputConstants.UNKNOWN.value,
+                ),
             ] = slot + 35
         }
         wardrobeKeyBinds[
             MeowddingKeybind(
                 SkyCubed.id("wardrobe"),
                 "skycubed.key.wardrobe.prev_page",
-                InputConstants.UNKNOWN.value
-            )
+                InputConstants.UNKNOWN.value,
+            ),
         ] = 45
         wardrobeKeyBinds[
             MeowddingKeybind(
                 SkyCubed.id("wardrobe"),
                 "skycubed.key.wardrobe.next_page",
-                InputConstants.UNKNOWN.value
-            )
+                InputConstants.UNKNOWN.value,
+            ),
         ] = 53
     }
 
@@ -102,7 +101,8 @@ object WardrobeFeature {
 
         event.cancel()
 
-        val shouldClose = event.key == InputConstants.KEY_ESCAPE || McClient.options.keyInventory.matches(KeyEvent(event.key, event.modifiers, 0))
+        //~ if >= 26.4 '/*, true*/' -> ', true'
+        val shouldClose = event.key == InputConstants.KEY_ESCAPE || McClient.options.keyInventory.matches(KeyEvent(event.key, event.modifiers, 0, true))
 
         if (isEditing) {
             if (shouldClose) {
@@ -128,9 +128,7 @@ object WardrobeFeature {
     @Subscription
     private fun onScreenInit(event: ScreenInitializedEvent) {
         if (event.screen.isEnabled()) {
-            ScreenEvents.remove(event.screen).register {
-                Utils.resetCursor()
-            }
+            ScreenEvents.remove(event.screen)
         } else {
             isEditing = false
             if (event.screen !is WardrobeScreen) {

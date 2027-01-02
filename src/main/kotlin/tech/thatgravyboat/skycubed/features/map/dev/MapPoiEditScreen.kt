@@ -183,9 +183,12 @@ class MapPoiEditScreen(poi: Poi, val list: MutableList<Poi>, val parent: Screen?
 
     }
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, f: Float) {
-        parent?.extractRenderState(graphics, -1, -1, f)
-        super.extractRenderState(graphics, mouseX, mouseY, f)
+    //~ if >=26.4 ', mouseX: Int, mouseY: Int, partialTick: Float' -> '/*, mouseX, mouseY, partialTick*/'
+    override fun extractRenderState(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTick*/) {
+        //~ if >= 26.4 ', -1, -1, partialTick' -> '/*, -1, -1, partialTick*/'
+        parent?.extractRenderState(graphics/*, -1, -1, partialTick*/)
+        //~ if >= 26.4 ', mouseX, mouseY, partialTick' -> '/*, mouseX, mouseY, partialTick*/'
+        super.extractRenderState(graphics/*, mouseX, mouseY, partialTick*/)
     }
 
     override fun onClose() {

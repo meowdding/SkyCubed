@@ -123,7 +123,7 @@ class MapScreen : Screen(CommonText.EMPTY) {
         ).build(this::addRenderableWidget)
     }
 
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+    override fun extractBackground(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTick*/) {
         extractTransparentBackground(graphics)
     }
 

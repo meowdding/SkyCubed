@@ -29,20 +29,28 @@ public abstract class InventoryScreenMixin extends AbstractContainerScreen<@NotN
         return !Config.INSTANCE.getHiddenHudElements().contains(HudElement.EFFECTS) && original.call();
     }
 
+    // I dislike doing this but without it the offhand doesn't hide the first time you open the inventory
+    //? if >=26.4 {
+    @Inject(method = "<init>", at = @At("HEAD"))
+    private static void skycubed$initReplaceSlot(CallbackInfo ci) {
+        EquipmentManager.INSTANCE.initReplaceSlot();
+    }
+    //?}
+
     @Inject(method = "extractBackground", at = @At("TAIL"))
     private void extractBackground(
-        GuiGraphicsExtractor graphics,
-        int i, int j,
-        float f,
-        CallbackInfo ci
+        //~ if >=26.4 'GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci' -> 'GuiGraphicsExtractor graphics, CallbackInfo ci'
+        GuiGraphicsExtractor graphics, CallbackInfo ci
     ) {
         EquipmentManager.INSTANCE.onExtractScreen(
-                (InventoryScreen) (Object) this,
-                graphics,
-                this.leftPos,
-                this.topPos,
-                i,
-                j
+            (InventoryScreen) (Object) this,
+            graphics,
+            this.leftPos,
+            this.topPos
+            //? if <=26.3 {
+                /*,mouseX,
+                mouseY
+                *///?}
         );
     }
 }
