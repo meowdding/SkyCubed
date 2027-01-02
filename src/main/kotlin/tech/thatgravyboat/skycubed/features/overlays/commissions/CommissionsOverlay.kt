@@ -59,7 +59,7 @@ object CommissionsOverlay : SkyCubedOverlay {
     override val enabled: Boolean get() = CommissionOverlayConfig.enabled && SkyBlockIsland.inAnyIsland(locations)
     override val background: OverlayBackgroundConfig get() = CommissionOverlayConfig.background
 
-    override fun extractWithBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractWithBackground(graphics: GuiGraphicsExtractor/*, mouseX, mouseY*/) {
         lines.extract(graphics)
     }
 

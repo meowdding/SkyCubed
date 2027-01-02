@@ -32,7 +32,8 @@ class TextOverlay(
     override val bounds: Pair<Int, Int> get() = text().width to 10
     override val enabled: Boolean get() = LocationAPI.isOnSkyBlock && this.isEnabled()
 
-    override fun extract(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    //~ if >= 26.4 ', mouseX: Int, mouseY: Int' -> '/*, mouseX, mouseY*/'
+    override fun extract(graphics: GuiGraphicsExtractor/*, mouseX, mouseY*/) {
         graphics.drawString(text(), 0, 1, shadow = true)
     }
 

@@ -31,7 +31,7 @@ object MovableItemText : BackgroundLessSkyCubedOverlay {
     /**
      * Handling happens in [tech.thatgravyboat.skycubed.mixins.HudMixin]
      */
-    override fun extract(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractWithBackground(graphics: GuiGraphicsExtractor/*, mouseX, mouseY*/) {
         if (!this.isEditing()) return
         val gui = McClient.self.gui ?: return
         val accessor = gui as? HudAccessor ?: return

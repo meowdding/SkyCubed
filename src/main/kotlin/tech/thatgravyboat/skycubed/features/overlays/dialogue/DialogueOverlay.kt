@@ -134,7 +134,7 @@ object DialogueOverlay : BackgroundLessSkyCubedOverlay {
                     reset()
                 }
             } else {
-                val (name, message) = queue.removeFirstOrNull() ?: return
+                val [name, message] = queue.removeFirstOrNull() ?: return
                 val npc = DialogueNpcs.get(name.stripped)
                 val inventoryOverlayWidth = containerLeftPos.takeIf { it != null } ?: (McClient.window.guiScaledWidth / 4)
 
@@ -235,10 +235,11 @@ object DialogueOverlay : BackgroundLessSkyCubedOverlay {
         if (!enabled) return
         val graphics = event.graphics
 
-        extract(graphics, 0, 0)
+        //~ if >=26.4 ', 0, 0' -> '/*. 0, 0*/'
+        extract(graphics/*. 0, 0*/)
     }
 
-    override fun extract(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractWithBackground(graphics: GuiGraphicsExtractor/*, mouseX, mouseY*/) {
         val screen = McScreen.self
         if (screen is AbstractContainerScreen<*>) {
             inventoryOverlayDisplay.extract(

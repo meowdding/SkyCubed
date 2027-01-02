@@ -218,12 +218,7 @@ object WardrobeScreen : Screen(CommonText.EMPTY) {
         }
     }.withPadding(2)
 
-    override fun extractBackground(
-        graphics: GuiGraphicsExtractor,
-        mouseX: Int,
-        mouseY: Int,
-        partialTick: Float,
-    ) {
+    override fun extractBackground(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTick*/) {
         graphics.applyBackgroundBlur()
         this.extractTransparentBackground(graphics)
     }

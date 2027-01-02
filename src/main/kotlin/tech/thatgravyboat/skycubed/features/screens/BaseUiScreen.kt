@@ -23,12 +23,12 @@ abstract class BaseUiScreen(title: String) : Screen(title.asComponent()) {
         val bg = Displays.background(UIConstants.BUTTON.enabled(), uiWidth, uiHeight).asWidget()
 
         FrameLayout.centerInRectangle(bg, 0, 0, this.width, this.height)
-        bg.visitWidgets(this::addRenderableOnly)
+        bg.visitWidgets(this::addRenderableWidget)
 
         create(bg)
     }
 
-    override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+    override fun extractBackground(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTick*/) {
         graphics.applyBackgroundBlur()
         this.extractTransparentBackground(graphics)
     }

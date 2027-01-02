@@ -21,11 +21,11 @@ interface SkyCubedOverlay : Overlay {
     override val bounds: Pair<Int, Int>
         get() {
             if (background == OverlayBackgroundConfig.NO_BACKGROUND) return actualBounds
-            val (width, height) = actualBounds
+            val [width, height] = actualBounds
             return (width + 8) to (height + 8)
         }
 
-    override fun extract(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float) {
+    override fun extract(graphics: GuiGraphicsExtractor/*, mouseX, mouseY, partialTicks*/) {
         val offset = when (background) {
             OverlayBackgroundConfig.TEXTURED -> {
                 graphics.drawSprite(SkyCubedTextures.backgroundBox, 0, 0, bounds.first, bounds.second)
@@ -41,12 +41,22 @@ interface SkyCubedOverlay : Overlay {
         }
 
         graphics.translated(offset, offset) {
-            extractWithBackground(graphics, mouseX - offset, mouseY - offset, partialTicks)
+            val partialTick = graphics.partialTicks()
+            val mouseX = graphics.mouseX()
+            val mouseY = graphics.mouseY()
+            
+            extractWithBackground(graphics, mouseX - offset, mouseY - offset, partialTick)
         }
     }
 
-    fun extractWithBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float) = extractWithBackground(graphics, mouseX, mouseY)
-    fun extractWithBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) = extract(graphics, mouseX, mouseY)
+    //~ if >=26.4 'extractWithBackground(graphics, mouseX, mouseY)' -> 'extractWithBackground(graphics)'
+    fun extractWithBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float) = extractWithBackground(graphics)
+
+    //? if >= 26.4 {
+    fun extractWithBackground(graphics: GuiGraphicsExtractor) = extract(graphics)
+    //?} else {
+    /*fun extractWithBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) = extract(graphics, mouseX, mouseY)
+    *///?}
 }
 
 interface BackgroundLessSkyCubedOverlay : SkyCubedOverlay {

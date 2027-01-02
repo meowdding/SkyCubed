@@ -26,7 +26,7 @@ object CurrencyInfo : InfoProvider {
             textDisplay(CurrencyAPI.sowdust.format(), shadow = true) { color = TextColor.DARK_GREEN }
 
             display(getIconDisplay(SkyCubed.id("info/icons/bronze")))
-            textDisplay(CurrencyAPI.copper.format(), shadow = true) { color = TextColor.RED }
+            textDisplay(CurrencyAPI.brass.format(), shadow = true) { color = TextColor.RED }
         }
 
         display(getIconDisplay(SkyCubed.id("info/icons/purse")))

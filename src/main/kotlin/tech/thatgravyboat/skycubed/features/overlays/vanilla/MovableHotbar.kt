@@ -20,7 +20,7 @@ object MovableHotbar : BackgroundLessSkyCubedOverlay {
     /**
      * Handling happens in [tech.thatgravyboat.skycubed.mixins.HudMixin]
      */
-    override fun extract(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractWithBackground(graphics: GuiGraphicsExtractor/*, mouseX, mouseY*/) {
     }
 
 }

@@ -12,7 +12,6 @@ import tech.thatgravyboat.skyblockapi.api.events.entity.NameChangedEvent
 import tech.thatgravyboat.skyblockapi.api.events.render.RenderWorldEvent
 import tech.thatgravyboat.skyblockapi.api.events.time.TickEvent
 import tech.thatgravyboat.skyblockapi.helpers.McClient
-import tech.thatgravyboat.skyblockapi.helpers.McFont
 import tech.thatgravyboat.skyblockapi.platform.drawString
 import tech.thatgravyboat.skyblockapi.utils.extentions.currentInstant
 import tech.thatgravyboat.skyblockapi.utils.extentions.since
@@ -58,7 +57,7 @@ object CustomDamage {
                             type,
                             currentInstant(),
                             entity.position(),
-                            currentInstant()
+                            currentInstant(),
                         ),
                     )
                 }
@@ -81,7 +80,7 @@ object CustomDamage {
     }
 
     @Subscription
-    private fun onRender(event: RenderWorldEvent.AfterTranslucent) {
+    private fun onRender(event: RenderWorldEvent.CollectSubmits) {
         damageList.forEach { damage ->
             val progress = ((currentInstant() - damage.time) / config.timeout.seconds).coerceIn(0.0, 1.0)
 
@@ -100,7 +99,7 @@ object CustomDamage {
                 translate(
                     position.x + 0.5,
                     position.y + 1.07f,
-                    position.z + 0.5
+                    position.z + 0.5,
                 )
                 translate(0f, 0.5F * -scale, 0f)
                 //~ if >= 26.3 'mulPose' -> 'rotate'
@@ -146,7 +145,7 @@ object CustomDamage {
         val text: Component = Text.of(amount.shorten(config.precision).addIcons(type)) {
             this.color = type.color
         },
-        val width: Int = text.width
+        val width: Int = text.width,
     )
 
     private enum class DamageType(val color: Int, val icon: String) {
@@ -179,7 +178,7 @@ object CustomDamage {
                 this.groups[3]?.value == "☄" -> VOODOO
                 this.groups[1]?.value == "✧" -> CRIT
                 this.groups[1]?.value == "✯" -> OVERLOAD_CRIT
-                else -> when(color) {
+                else -> when (color) {
                     16755200 -> FIRE
                     43520 -> VENOMOUS
                     5592575 -> LIGHTING

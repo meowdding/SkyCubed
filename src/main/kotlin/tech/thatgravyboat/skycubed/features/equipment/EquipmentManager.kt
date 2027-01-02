@@ -5,7 +5,6 @@ import me.owdding.lib.compat.IconographicCompat
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.inventory.InventoryScreen
 import net.minecraft.resources.Identifier
-import net.minecraft.world.SimpleContainer
 import net.minecraft.world.inventory.AbstractContainerMenu
 import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.ItemStack
@@ -17,12 +16,12 @@ import tech.thatgravyboat.skyblockapi.api.location.SkyBlockIsland
 import tech.thatgravyboat.skyblockapi.api.profile.items.equipment.EquipmentAPI
 import tech.thatgravyboat.skyblockapi.api.profile.items.equipment.EquipmentSlot
 import tech.thatgravyboat.skyblockapi.helpers.McClient
+import tech.thatgravyboat.skyblockapi.helpers.McFont
 import tech.thatgravyboat.skyblockapi.platform.drawSprite
 import tech.thatgravyboat.skyblockapi.platform.showTooltip
 import tech.thatgravyboat.skyblockapi.utils.text.Text
 import tech.thatgravyboat.skycubed.SkyCubed
 import tech.thatgravyboat.skycubed.config.screens.ScreensConfig
-import tech.thatgravyboat.skycubed.hooks.AbstractContainerScreenAccessor
 import tech.thatgravyboat.skycubed.utils.getTooltipLines
 
 @Module
@@ -39,11 +38,13 @@ object EquipmentManager {
 
     private val isEnabled: Boolean get() = ScreensConfig.equipment && LocationAPI.isOnSkyBlock
 
-    private val fakeContainer = SimpleContainer(ItemStack.EMPTY)
-
-    fun onExtractScreen(screen: InventoryScreen, graphics: GuiGraphicsExtractor, left: Int, top: Int, mouseX: Int, mouseY: Int) {
+    //~ if >=26.4 ', mouseX: Int, mouseY: Int' -> '/*, mouseX: Int, mouseY: Int*/'
+    fun onExtractScreen(screen: InventoryScreen, graphics: GuiGraphicsExtractor, left: Int, top: Int/*, mouseX: Int, mouseY: Int*/) {
         if (!this.isEnabled) return
         replaceSlot(screen.menu)
+
+        val mouseX = graphics.mouseX()
+        val mouseY = graphics.mouseY()
 
         lastX = left
         lastY = top
@@ -61,8 +62,8 @@ object EquipmentManager {
             if (stack.isEmpty) {
                 graphics.drawSprite(getEmptySlotTexture(slot), leftPos + 1, y + 1, 16, 16)
             } else {
-                val accessor = screen as AbstractContainerScreenAccessor
-                stack.useSlot(leftPos + 1, y + 1) { accessor.`skycubed$renderSlot`(graphics, it, mouseX, mouseY) }
+                graphics.item(stack, leftPos + 1, y + 1)
+                graphics.itemDecorations(McFont.self, stack, leftPos + 1, y + 1)
             }
         }
     }
@@ -73,7 +74,7 @@ object EquipmentManager {
         if (event.screen !is InventoryScreen) return
         val x = lastX + 76
         val y = lastY + 7
-        val (mouseX, mouseY) = McClient.mouse
+        val [mouseX, mouseY] = McClient.mouse
         EquipmentSlot.entries.forEachIndexed { index, slot ->
             val slotY = y + index * 18
             if (mouseX.toInt() in x + 1..x + 16 && mouseY.toInt() in slotY + 1..slotY + 16) {
@@ -117,15 +118,18 @@ object EquipmentManager {
         menu.slots[45] = HiddenSlot(menu.slots[45]) { !isEnabled }
     }
 
-    private fun ItemStack.useSlot(x: Int, y: Int, block: (Slot) -> Unit) {
-        fakeContainer.setItem(0, this)
-        block(Slot(fakeContainer, 0, x, y))
-        fakeContainer.setItem(0, ItemStack.EMPTY)
+    //? if >= 26.4 {
+    fun initReplaceSlot() {
+        if (!this.isEnabled) return
+        val player = McClient.self.player ?: return
+        replaceSlot(player.inventoryMenu)
     }
+    //?}
 
-    private class HiddenSlot(val slot: Slot, val isEnabled: () -> Boolean = { false }) : Slot(slot.container, slot.index, slot.x, slot.y) {
+    //~ if >= 26.4 '/*, slot.section*/' -> ', slot.section'
+    private class HiddenSlot(val slot: Slot, val isEnabled: () -> Boolean = { false }) : Slot(slot.container, slot.index, slot.x, slot.y, slot.section) {
         override fun isActive(): Boolean = isEnabled() && slot.isActive
-        override fun getNoItemIcon() = this.slot.noItemIcon
+        override fun getNoItemIcon(): Identifier? = this.slot.noItemIcon
         override fun setByPlayer(itemStack: ItemStack, itemStack2: ItemStack) = this.slot.setByPlayer(itemStack, itemStack2)
     }
 }

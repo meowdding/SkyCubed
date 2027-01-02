@@ -17,6 +17,7 @@ import tech.thatgravyboat.skyblockapi.api.events.base.predicates.OnlyOnSkyBlock
 import tech.thatgravyboat.skyblockapi.api.events.hypixel.SacksChangeEvent
 import tech.thatgravyboat.skyblockapi.api.events.hypixel.ServerChangeEvent
 import tech.thatgravyboat.skyblockapi.api.events.time.TickEvent
+import tech.thatgravyboat.skyblockapi.api.remote.api.SimpleItemAPI
 import tech.thatgravyboat.skyblockapi.api.repo.apis.SkyBlockItemsRepo
 import tech.thatgravyboat.skyblockapi.helpers.McPlayer
 import tech.thatgravyboat.skyblockapi.helpers.McScreen
@@ -67,7 +68,7 @@ object PickUpLog : BackgroundLessSkyCubedOverlay {
 
     private var lastWorldSwap = System.currentTimeMillis()
 
-    override fun extract(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    override fun extractWithBackground(graphics: GuiGraphicsExtractor/*, mouseX, mouseY*/) {
         if (this.isEditing()) {
             exampleDisplay.extract(graphics)
         } else if (display != null && PickupLogOverlayConfig.enabled) {
@@ -96,7 +97,7 @@ object PickUpLog : BackgroundLessSkyCubedOverlay {
         val isSwappingWorlds = lastWorldSwap + 5000 > System.currentTimeMillis()
 
         val foundIds = mutableSetOf<String>()
-        for ((key, item, count) in flattenedInventory) {
+        for ([key, item, count] in flattenedInventory) {
             foundIds.add(key)
 
             if (!isSwappingWorlds) {
@@ -133,13 +134,22 @@ object PickUpLog : BackgroundLessSkyCubedOverlay {
     private fun onSack(event: SacksChangeEvent) {
         if (!PickupLogOverlayConfig.sackItems) return
 
-        event.changedItems.forEach { (item, diff) ->
-            val stack = SkyBlockItemsRepo.getItemStack(item) ?: return@forEach
+        //? if >= 26.4 {
+        event.changedItems.forEach { (diff, id) ->
+            val stack = SimpleItemAPI.getItemById(id)
             if (diff < 0) {
                 removedItems.add(PickUpLogItem(stack, diff, System.currentTimeMillis()))
             } else if (diff > 0) {
                 addedItems.add(PickUpLogItem(stack, diff, System.currentTimeMillis()))
             }
+        //?} else {
+        /*event.changedItems.forEach { (item, diff) ->
+            val stack = SkyBlockItemsRepo.getItemStack(item) ?: return@forEach
+            if (diff < 0) {
+                removedItems.add(PickUpLogItem(stack, diff, System.currentTimeMillis()))
+            } else if (diff > 0) {
+                addedItems.add(PickUpLogItem(stack, diff, System.currentTimeMillis()))
+            }*///? }
         }
     }
 

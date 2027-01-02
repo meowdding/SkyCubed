@@ -9,7 +9,8 @@ import com.mojang.serialization.DataResult
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
-import net.minecraft.commands.SharedSuggestionProvider
+//~ if >= 26.4 'SharedSuggestionProvider as SuggestionContext' -> 'suggestions.SuggestionContext'
+import net.minecraft.commands.suggestions.SuggestionContext
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 import java.util.function.Function
 
@@ -45,7 +46,7 @@ data class ArgumentHypixelCommand(
         val argument = if (greedy) StringArgumentType.greedyString() else StringArgumentType.string()
         return listOf(ClientCommands.argument(name, argument).apply {
             suggests { _, builder ->
-                SharedSuggestionProvider.suggest(suggestions(), builder)
+                SuggestionContext.suggest(suggestions(), builder)
             }
 
             executes {
